@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { DOOR_META, ProgramItem, getProgramsByDoor } from '../../src/data/programs';
 import { SiteBreadcrumbs, ProgramStatusBadge } from './SiteBreadcrumbs';
+import creatorAcademyShowcaseImg from '../../src/assets/images/creator_academy_showcase_1796242849933.jpg';
 
 interface ProgramPageProps {
   program: ProgramItem;
@@ -288,6 +289,53 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
                   </ul>
                 </div>
               ))}
+
+              {program.id === 'college-creator-academy' && (
+                <div className="rounded-xl bg-[#10141D] border border-[#C89B3C]/40 overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+                  <div className="sm:col-span-6 aspect-[16/9] sm:aspect-auto sm:h-full bg-[#0A0D14] border-b sm:border-b-0 sm:border-r border-white/10">
+                    <img
+                      src={creatorAcademyShowcaseImg}
+                      alt="College students presenting a digital creator portfolio and video storyboard showcase to peers and mentors"
+                      loading="lazy"
+                      width={640}
+                      height={360}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="sm:col-span-6 p-6 flex flex-col justify-between gap-4">
+                    <div className="space-y-2.5">
+                      <div className="text-xs font-mono uppercase tracking-wider text-[#E8C98B] font-semibold">
+                        Capstone &amp; Next Steps
+                      </div>
+                      <h3 className="text-xl font-display font-bold text-white leading-snug">
+                        Portfolio to Real Opportunity
+                      </h3>
+                      <p className="text-sm text-neutral-300 leading-relaxed">
+                        Every track builds toward a finished media reel, clear rate card, and compliance-ready deliverables connecting directly to Creator Lab and Earn.
+                      </p>
+                    </div>
+                    <div className="pt-1 border-t border-white/10 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+                      <a
+                        href="/learn/college-creator-lab"
+                        onClick={(e) => handleLinkClick(e, '/learn/college-creator-lab')}
+                        className="inline-flex items-center gap-1 min-h-[44px] text-[#E8C98B] hover:text-white transition-colors"
+                      >
+                        <span>College Creator Lab</span>
+                        <ArrowRight size={14} />
+                      </a>
+                      <a
+                        href="/earn/nil-brand-match"
+                        onClick={(e) => handleLinkClick(e, '/earn/nil-brand-match')}
+                        className="inline-flex items-center gap-1 min-h-[44px] text-[#68D391] hover:text-white transition-colors"
+                      >
+                        <span>Placement Desk</span>
+                        <ArrowRight size={14} />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}

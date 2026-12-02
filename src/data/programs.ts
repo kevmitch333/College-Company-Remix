@@ -11,7 +11,7 @@ import nilMoneyWorkshopImg from '../assets/images/nil_money_workshop_17962342303
 import collegeCreatorLabImg from '../assets/images/college_creator_lab_1796234230599.jpg';
 import collegeNilHubImg from '../assets/images/college_nil_hub_1796234232451.jpg';
 import playerNilFamilyImg from '../assets/images/player_nil_family_1796234233158.jpg';
-import agoniqConceptImg from '../assets/images/agoniq_concept.svg';
+import agoniqArenaImg from '../assets/images/agoniq_arena_competition_1796242679845.jpg';
 
 export type DoorKey = 'learn' | 'compete' | 'earn' | 'trust';
 export type ProgramStatus = 'Live' | 'In development' | 'Concept';
@@ -443,8 +443,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'Concept',
     oneLine:
       'Team-building and skill-challenge competition concept designed to help general student cohorts collaborate and learn together.',
-    image: agoniqConceptImg,
-    imageAlt: 'AGONiQ collegiate team-building and strategy challenge concept diagram showing four cohort skill nodes',
+    image: agoniqArenaImg,
+    imageAlt: 'College student teams collaborating and competing head-to-head around illuminated competition pods inside a crowded collegiate arena',
     whatIsIt:
       'AGONiQ is a team-building and structured competitive concept pairing problem-solving, communication, and digital competition formats for broad campus groups.',
     whoIsItFor:
