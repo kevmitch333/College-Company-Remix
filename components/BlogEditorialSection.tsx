@@ -16,7 +16,7 @@ import { MarkdownContent } from '../src/utils/markdown';
 import { RssSubscriptionModal } from './RssSubscriptionModal';
 import creatorStudioImg from '../src/assets/images/creator_studio_1791594557100.jpg';
 import nilClearinghouseImg from '../src/assets/images/nil_clearinghouse_1791594540477.jpg';
-import mediaBroadcastImg from '../src/assets/images/media_broadcast_center_1790396570502.jpg';
+import nilMoneyWorkshopImg from '../src/assets/images/nil_money_workshop_1796234230360.jpg';
 
 const ARTICLE_IMAGES: Record<string, { src: string; alt: string }> = {
   'art-01-creator-workforce-curriculum': {
@@ -24,11 +24,11 @@ const ARTICLE_IMAGES: Record<string, { src: string; alt: string }> = {
     alt: 'College students collaborating in a media and digital creator production workshop',
   },
   'art-02-nil-money-and-family-taxes': {
-    src: nilClearinghouseImg,
-    alt: 'Student financial planning and tax literacy checklist overview',
+    src: nilMoneyWorkshopImg,
+    alt: 'College student-athlete, parent, and advisor reviewing tax planning checklists',
   },
   'art-03-student-first-charter-brand-match': {
-    src: mediaBroadcastImg,
+    src: nilClearinghouseImg,
     alt: 'Student creators and brand partners planning transparent campaign deliverables',
   },
 };
@@ -194,6 +194,7 @@ export const BlogEditorialSection: React.FC<{
                 alt={ARTICLE_IMAGES[selectedArticle.id].alt}
                 width={800}
                 height={450}
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -272,6 +273,7 @@ export const BlogEditorialSection: React.FC<{
                   alt={ARTICLE_IMAGES[featuredArticle.id]?.alt || featuredArticle.title}
                   width={640}
                   height={400}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -328,6 +330,7 @@ export const BlogEditorialSection: React.FC<{
                         loading="lazy"
                         width={640}
                         height={360}
+                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                       />
                     </div>

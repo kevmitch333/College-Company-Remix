@@ -506,10 +506,10 @@ export const App: React.FC = () => {
                 <div>Boston, Massachusetts</div>
                 <div>
                   <a
-                    href="mailto:kevin@collegeesportsx.com"
+                    href="mailto:info@college.company"
                     className="text-[#E8C98B] hover:text-white underline underline-offset-2"
                   >
-                    kevin@collegeesportsx.com
+                    info@college.company
                   </a>
                 </div>
               </div>
@@ -604,7 +604,7 @@ export const App: React.FC = () => {
                 </li>
                 <li>
                   <a
-                    href="mailto:kevin@collegeesportsx.com?subject=Feedback%20on%20College%20Company%20Site"
+                    href="mailto:info@college.company?subject=Feedback%20on%20College%20Company%20Site"
                     className="inline-flex items-center gap-1.5 min-h-[44px] text-base text-[#E8C98B] hover:text-white transition-colors"
                   >
                     <MessageSquare size={15} />

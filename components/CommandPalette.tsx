@@ -99,7 +99,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'page-contact',
         title: 'Contact Us',
         doorOrSection: 'About & Info',
-        description: 'Email kevin@collegeesportsx.com or send a message without an account.',
+        description: 'Email info@college.company or send a message without an account.',
         path: '/contact',
       },
       {

@@ -67,12 +67,12 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setBrandError(data.error || 'Could not submit inquiry right now. Please try again or email kevin@collegeesportsx.com.');
+        setBrandError(data.error || 'Could not submit inquiry right now. Please try again or email info@college.company.');
       } else {
         setBrandSuccess(true);
       }
     } catch {
-      setBrandError('Network issue while sending your inquiry. Please try again or write directly to kevin@collegeesportsx.com.');
+      setBrandError('Network issue while sending your inquiry. Please try again or write directly to info@college.company.');
     } finally {
       setBrandSubmitting(false);
     }
@@ -164,6 +164,7 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
                 alt={program.imageAlt}
                 width={640}
                 height={400}
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
             </div>

@@ -49,10 +49,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   const [honeypot, setHoneypot] = useState('');
   const [fullName, setFullName] = useState('');
   const [roleType, setRoleType] = useState('Student');
-  const [selectedTopics, setSelectedTopics] = useState<string[]>([
-    'learn-courses',
-    'nil-taxes',
-  ]);
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [showOptions, setShowOptions] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);

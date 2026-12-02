@@ -1,9 +1,17 @@
 import heroArenaImg from '../assets/images/hero_collegiate_arena_1790396550961.jpg';
 import holdingDroneImg from '../assets/images/holding_drone_racing_1790396561471.jpg';
 import mediaBroadcastImg from '../assets/images/media_broadcast_center_1790396570502.jpg';
-import executiveBoardroomImg from '../assets/images/diverse_boardroom_1791594527458.jpg';
+import diverseCampusRoomImg from '../assets/images/diverse_boardroom_1791594527458.jpg';
+import executiveGovernanceImg from '../assets/images/executive_boardroom_1790396580943.jpg';
 import nilClearinghouseImg from '../assets/images/nil_clearinghouse_1791594540477.jpg';
 import creatorStudioImg from '../assets/images/creator_studio_1791594557100.jpg';
+import collegeRacingImg from '../assets/images/college_racing_league_1796234228740.jpg';
+import collegeGtaClubImg from '../assets/images/college_gta_club_1796234229405.jpg';
+import nilMoneyWorkshopImg from '../assets/images/nil_money_workshop_1796234230360.jpg';
+import collegeCreatorLabImg from '../assets/images/college_creator_lab_1796234230599.jpg';
+import collegeNilHubImg from '../assets/images/college_nil_hub_1796234232451.jpg';
+import playerNilFamilyImg from '../assets/images/player_nil_family_1796234233158.jpg';
+import agoniqConceptImg from '../assets/images/agoniq_concept.svg';
 
 export type DoorKey = 'learn' | 'compete' | 'earn' | 'trust';
 export type ProgramStatus = 'Live' | 'In development' | 'Concept';
@@ -118,7 +126,7 @@ export const PROGRAMS: ProgramItem[] = [
     image: creatorStudioImg,
     imageAlt: 'Students collaborating inside a collegiate digital media and creator production lab',
     whatIsIt:
-      'College Creator Academy (CCA) is College Company’s flagship micro-course curriculum for creative workforce readiness and digital entrepreneurship. Organized into five structured tracks, it moves students step by step from audience storytelling and studio production to brand deal compliance and career placement.',
+      'College Creator Academy is the flagship external program of College Company, currently in development. Organized into five structured tracks, its micro-course curriculum moves students step by step from audience storytelling and studio production to brand deal compliance and creative workforce readiness.',
     whoIsItFor:
       'Any college or incoming student who wants practical digital media, storytelling, audience, or brand-partnership skills — no prior creator following or varsity athletic status required.',
     whatDoIGet: [
@@ -132,7 +140,6 @@ export const PROGRAMS: ProgramItem[] = [
     cost: 'Pricing announced at launch. Individual student micro-course rates and optional school cohort access will be published before enrollment opens.',
     outboundUrl: 'https://collegecreatoracademy.com',
     outboundLabel: 'Visit College Creator Academy',
-    outboundNote: 'External academy portal (confirm live enrollment URL with Kevin Mitchell).',
     tracks: [
       {
         trackNumber: 1,
@@ -197,8 +204,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Plain-language tax and financial planning micro-course covering the $400 filing trigger, NIL Go $600 reporting, scholarships, and family checklists.',
-    image: nilClearinghouseImg,
-    imageAlt: 'Financial planning and tax literacy materials for collegiate students and families',
+    image: nilMoneyWorkshopImg,
+    imageAlt: 'College student-athlete, parent, and financial educator reviewing a tax planning checklist and budget spreadsheet',
     whatIsIt:
       'NIL Money 101 is a practical financial-planning and tax literacy micro-course designed for student-athletes, student creators, and parents. It strips away legal and accounting jargon so families understand what happens before, during, and after money or free gear changes hands.',
     whoIsItFor:
@@ -243,8 +250,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Clear answers for families on taxes, FTC rules, contracts, and student safety — no account required to read or get in touch.',
-    image: executiveBoardroomImg,
-    imageAlt: 'Families and educators reviewing student guidelines and financial safety plans',
+    image: diverseCampusRoomImg,
+    imageAlt: 'Parents, advisors, and campus leaders discussing student guidelines in a university meeting room',
     whatIsIt:
       'A dedicated starting point for parents and guardians evaluating how College Company programs work, what rules protect students, and how taxes, school aid, and disclosure obligations fit together.',
     whoIsItFor:
@@ -256,7 +263,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Direct email access to founder Kevin Mitchell without creating any user account',
     ],
     howDoIStart:
-      'Explore NIL Money 101 and PlayerNIL.org right from this page, subscribe to our newsletter below, or email kevin@collegeesportsx.com with any family question.',
+      'Explore NIL Money 101 and PlayerNIL.org right from this page, subscribe to our newsletter below, or email info@college.company with any family question.',
     cost: 'Reading all parent and student Trust guides on this site is completely free and open without sign-in.',
   },
   {
@@ -298,10 +305,10 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'Concept',
     oneLine:
       'Collaborative project workshops where students build real media reels, event broadcasts, and brand-safe creative portfolios together.',
-    image: creatorStudioImg,
-    imageAlt: 'Students reviewing video production footage in a campus creator lab',
+    image: collegeCreatorLabImg,
+    imageAlt: 'Team of college students filming a collaborative video project on campus with camera stabilizer, boom mic, and laptop',
     whatIsIt:
-      'College Creator Lab is the applied workshop companion to College Creator Academy — structured team sprints where small groups of students shoot, edit, produce, and ship real creative projects.',
+      'College Creator Lab is an applied workshop concept companion to College Creator Academy — structured team sprints where small groups of students shoot, edit, produce, and ship real creative projects.',
     whoIsItFor:
       'Students who learn best by building alongside peers: aspiring editors, designers, hosts, photographers, and student producers.',
     whatDoIGet: [
@@ -329,11 +336,11 @@ export const PROGRAMS: ProgramItem[] = [
     flagship: true,
     status: 'In development',
     oneLine:
-      'Live competitions, student showcases, and career panels open to the general collegiate student body and campus clubs — not only varsity rosters.',
+      'In-person and online competitions, student showcases, and career panels in development for the general collegiate student body and campus clubs — not only varsity rosters.',
     image: heroArenaImg,
     imageAlt: 'Collegiate competition and showcase arena stage for College Esports Expo',
     whatIsIt:
-      'College Esports Expo (CEX) brings together competitive tournaments, student production showcases, and workforce panels designed for everyday college students and campus clubs alongside competitive teams.',
+      'CEX is the flagship competition program in the College Company calendar, currently in development. It brings together competitive tournaments, student production showcases, and workforce panels designed for everyday college students and campus clubs alongside competitive teams.',
     whoIsItFor:
       'General college students, campus clubs, aspiring shoutcasters and event organizers, and educators — no varsity letter required.',
     whatDoIGet: [
@@ -342,7 +349,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Workshops connecting digital competition skills to real creative and technical careers',
     ],
     howDoIStart:
-      'Join our update list or email kevin@collegeesportsx.com if your campus club wants early schedule information.',
+      'Join our update list or email info@college.company if your campus club wants early schedule information.',
     cost: 'Pricing announced at launch.',
   },
   {
@@ -384,8 +391,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Collegiate sim-motorsport racing league uniting student drivers, engineering clubs, and race engineers across campuses.',
-    image: heroArenaImg,
-    imageAlt: 'Collegiate sim-motorsports drivers competing in structured online and campus races',
+    image: collegeRacingImg,
+    imageAlt: 'Collegiate sim-motorsport drivers seated in racing simulator cockpits with triple monitors and a student race engineer checking telemetry',
     whatIsIt:
       'College Racing League (CRL) organizes structured sim-racing events where students compete as drivers, race strategists, and livery designers without the barrier of real-world track costs.',
     whoIsItFor:
@@ -410,8 +417,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Structured team challenges, creator events, and campus decathlon play open to the general student body.',
-    image: mediaBroadcastImg,
-    imageAlt: 'Collegiate students participating in a structured team-based gaming challenge',
+    image: collegeGtaClubImg,
+    imageAlt: 'Everyday college students collaborating in a campus gaming club decathlon event inside a student union lounge',
     whatIsIt:
       'College GTA reimagines popular open-world play into structured, moderated collegiate team challenges focused on coordination, creativity, and community building.',
     whoIsItFor:
@@ -436,8 +443,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'Concept',
     oneLine:
       'Team-building and skill-challenge competition concept designed to help general student cohorts collaborate and learn together.',
-    image: creatorStudioImg,
-    imageAlt: 'Students working together on strategy and team-building challenges',
+    image: agoniqConceptImg,
+    imageAlt: 'AGONiQ collegiate team-building and strategy challenge concept diagram showing four cohort skill nodes',
     whatIsIt:
       'AGONiQ is a team-building and structured competitive concept pairing problem-solving, communication, and digital competition formats for broad campus groups.',
     whoIsItFor:
@@ -470,7 +477,7 @@ export const PROGRAMS: ProgramItem[] = [
     image: nilClearinghouseImg,
     imageAlt: 'Brand partnership placement and Student-First Charter workspace',
     whatIsIt:
-      'NIL Brand Match is our Placement Desk for brand sponsorships and student-creator partnerships. Instead of taking a percentage cut out of a student’s paycheck, our Student-First Charter charges a clearly disclosed service fee to the brand — students and learners pay zero commission.',
+      'NIL Brand Match is our Placement Desk in development for brand sponsorships and student-creator partnerships. Instead of taking a percentage cut out of a student’s paycheck, our Student-First Charter charges a clearly disclosed service fee to the brand — students and learners pay zero commission.',
     whoIsItFor:
       'Two groups: (1) vetted brands and local businesses seeking clear, compliant student creator campaigns, and (2) college students and student-athletes who want fair, transparent deliverables.',
     whatDoIGet: [
@@ -507,10 +514,10 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Central organizer connecting student portfolios, campaign checklists, and compliance resources under the Student-First Charter.',
-    image: mediaBroadcastImg,
-    imageAlt: 'Student campaign checklist and compliance resource desk',
+    image: collegeNilHubImg,
+    imageAlt: 'College student creator organizing sponsorship deliverables, media kit, and reporting checklists at a campus workspace',
     whatIsIt:
-      'College NIL Hub brings together practical templates, campaign checklists, and earning guides so students and campus advisors can keep agreements, deliverables, and reporting reminders in one place.',
+      'College NIL Hub is an organizer in development that brings together practical templates, campaign checklists, and earning guides so students and campus advisors can keep agreements, deliverables, and reporting reminders in one place.',
     whoIsItFor:
       'Student creators, student-athletes, and campus advisors looking for an organized home for earning documentation.',
     whatDoIGet: [
@@ -538,10 +545,10 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Plain-English NIL reporting, FTC paid-partnership disclosure rules, and pre-campaign checks built directly into every program.',
-    image: executiveBoardroomImg,
-    imageAlt: 'Compliance and disclosure guidelines for student-athletes and brand sponsors',
+    image: executiveGovernanceImg,
+    imageAlt: 'Compliance charters and institutional documentation binders in a university governance conference room',
     whatIsIt:
-      'NIL Compliance Pro is our practical rules-and-disclosure framework. Rather than treating compliance as an afterthought or legal hurdle, we weave NIL reporting thresholds, FTC endorsement rules, and recordkeeping into every learning and earning step.',
+      'NIL Compliance Pro is our practical rules-and-disclosure framework in development. Rather than treating compliance as an afterthought or legal hurdle, we weave NIL reporting thresholds, FTC endorsement rules, and recordkeeping into every learning and earning step.',
     whoIsItFor:
       'Students, parents, campus administrators, and brands who want straightforward, verifiable compliance hygiene before launching campaigns.',
     whatDoIGet: [
@@ -550,7 +557,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Campus-conflict and restricted-category screening questions for brand campaigns',
     ],
     howDoIStart:
-      'Read the Trust guidelines here and pair them with NIL Money 101 and PlayerNIL.org. Reach out to kevin@collegeesportsx.com with institution-specific questions.',
+      'Read the Trust guidelines here and pair them with NIL Money 101 and PlayerNIL.org. Reach out to info@college.company with institution-specific questions.',
     cost: 'Public guides are open without login; platform workflow pricing announced at launch.',
     disclaimer:
       'Educational and operational workflow support only — not legal representation. Students should confirm school-specific policies with their campus compliance office.',
@@ -568,10 +575,10 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Student and family protection education covering contract red flags, fair rights, and tax literacy without legal jargon.',
-    image: creatorStudioImg,
-    imageAlt: 'Student athlete and family education resource PlayerNIL.org',
+    image: playerNilFamilyImg,
+    imageAlt: 'College student-athlete and parents reading a plain-language agreement guide and checklist together on campus',
     whatIsIt:
-      'PlayerNIL.org is our student- and family-facing protection initiative focused on plain-language education. It helps young athletes and creators read agreements carefully, avoid predatory exclusivity traps, and ask the right questions before signing.',
+      'PlayerNIL.org is our student- and family-facing protection initiative in development, focused on plain-language education. It helps young athletes and creators read agreements carefully, avoid predatory exclusivity traps, and ask the right questions before signing.',
     whoIsItFor:
       'Students, parents, guardians, coaches, and high-school families preparing for collegiate opportunities.',
     whatDoIGet: [
@@ -580,7 +587,7 @@ export const PROGRAMS: ProgramItem[] = [
       'Direct connection to NIL Money 101 tax education and the Student-First Charter',
     ],
     howDoIStart:
-      'All public guides are free to read with zero sign-up required. Share directly with your student or contact kevin@collegeesportsx.com.',
+      'All public guides are free to read with zero sign-up required. Share directly with your student or contact info@college.company.',
     cost: 'Free public educational resource for students and families.',
     disclaimer:
       'Educational information only, not legal advice. For binding contract review, consult a licensed attorney in your state.',

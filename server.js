@@ -149,9 +149,9 @@ app.post('/api/contact', apiRateLimiter, (req, res) => {
   return res.json({
     success: true,
     referenceId,
-    contactEmail: 'kevin@collegeesportsx.com',
+    contactEmail: 'info@college.company',
     confirmationEmailTarget: email,
-    message: `Thank you, ${name}. Your note has been logged (ref ${referenceId}) for Kevin Mitchell at kevin@collegeesportsx.com, and a confirmation summary has been prepared for ${email}.`
+    message: `Thank you, ${name}. Your note has been logged (ref ${referenceId}) for Kevin Mitchell at info@college.company, and a confirmation summary has been prepared for ${email}.`
   });
 });
 
@@ -193,9 +193,9 @@ app.post('/api/brand-inquiry', apiRateLimiter, (req, res) => {
   return res.json({
     success: true,
     referenceId,
-    contactEmail: 'kevin@collegeesportsx.com',
+    contactEmail: 'info@college.company',
     confirmationEmailTarget: email,
-    message: `Thank you, ${name}. Your Placement Desk brief inquiry for ${company} (ref ${referenceId}) has been recorded for kevin@collegeesportsx.com, with confirmation sent to ${email}.`
+    message: `Thank you, ${name}. Your Placement Desk brief inquiry for ${company} (ref ${referenceId}) has been recorded for info@college.company, with confirmation sent to ${email}.`
   });
 });
 
@@ -228,9 +228,9 @@ app.post('/api/request-information', apiRateLimiter, (req, res) => {
   return res.json({
     success: true,
     referenceId,
-    contactEmail: 'kevin@collegeesportsx.com',
+    contactEmail: 'info@college.company',
     confirmationEmailTarget: email,
-    message: `Information request logged (ref ${referenceId}). Kevin Mitchell (kevin@collegeesportsx.com) will follow up with ${email}.`
+    message: `Information request logged (ref ${referenceId}). Kevin Mitchell (info@college.company) will follow up with ${email}.`
   });
 });
 
@@ -256,7 +256,7 @@ app.post('/api/newsletter', apiRateLimiter, (req, res) => {
     success: true,
     referenceId,
     email,
-    message: `Subscription registered for ${email}. Updates come from kevin@collegeesportsx.com.`
+    message: `Subscription registered for ${email}. Updates come from info@college.company.`
   });
 });
 

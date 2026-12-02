@@ -93,7 +93,7 @@ export const InstitutionsLandingPage: React.FC<InstitutionsProps> = ({ onNavigat
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 size={18} className="text-[#68D391] shrink-0 mt-1" />
-              <span>Direct coordination with founder Kevin Mitchell (<a href="mailto:kevin@collegeesportsx.com" className="text-[#E8C98B] underline underline-offset-2">kevin@collegeesportsx.com</a>).</span>
+              <span>Direct coordination with founder Kevin Mitchell (<a href="mailto:info@college.company" className="text-[#E8C98B] underline underline-offset-2">info@college.company</a>).</span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 size={18} className="text-[#68D391] shrink-0 mt-1" />
@@ -179,7 +179,7 @@ export const InvestorRelationsPage: React.FC<InstitutionsProps> = ({ onNavigate 
         setSubmitted(true);
       }
     } catch {
-      setErrorMsg('Network issue submitting request. Please try again or email kevin@collegeesportsx.com.');
+      setErrorMsg('Network issue submitting request. Please try again or email info@college.company.');
     } finally {
       setIsSubmitting(false);
     }
@@ -375,8 +375,8 @@ export const InvestorRelationsPage: React.FC<InstitutionsProps> = ({ onNavigate 
           <ShieldCheck size={16} className="text-[#68D391] shrink-0" />
           <span>
             Direct inquiries can also be emailed to{' '}
-            <a href="mailto:kevin@collegeesportsx.com" className="text-[#E8C98B] underline underline-offset-2">
-              kevin@collegeesportsx.com
+            <a href="mailto:info@college.company" className="text-[#E8C98B] underline underline-offset-2">
+              info@college.company
             </a>
             .
           </span>

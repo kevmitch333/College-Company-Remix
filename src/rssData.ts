@@ -236,7 +236,7 @@ export function generateRssXml(items: RssItem[] = RSS_ITEMS): string {
       <guid isPermaLink="false">${escapeXml(item.id)}</guid>
       <pubDate>${item.pubDate}</pubDate>
       <category>${escapeXml(item.category)}</category>
-      <author>kevin@collegeesportsx.com (${escapeXml(item.author)})</author>
+      <author>info@college.company (${escapeXml(item.author)})</author>
       <description><![CDATA[${item.description}]]></description>
       ${item.contentEncoded ? `<content:encoded><![CDATA[${item.contentEncoded}]]></content:encoded>` : ''}
       ${item.sourceName && item.sourceUrl ? `<source url="${escapeXml(item.sourceUrl)}">${escapeXml(item.sourceName)}</source>` : ''}
@@ -257,8 +257,8 @@ export function generateRssXml(items: RssItem[] = RSS_ITEMS): string {
     <lastBuildDate>${buildDate}</lastBuildDate>
     <pubDate>${items[0]?.pubDate || buildDate}</pubDate>
     <copyright>Copyright 2026 College Company. All rights reserved.</copyright>
-    <managingEditor>kevin@collegeesportsx.com (Kevin Mitchell)</managingEditor>
-    <webMaster>kevin@collegeesportsx.com (Kevin Mitchell)</webMaster>
+    <managingEditor>info@college.company (Kevin Mitchell)</managingEditor>
+    <webMaster>info@college.company (Kevin Mitchell)</webMaster>
     <docs>https://www.rssboard.org/rss-specification</docs>
 ${itemsXml}
   </channel>

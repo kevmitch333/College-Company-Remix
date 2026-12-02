@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="AGONiQ collegiate team-building and strategy challenge concept illustration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090C12" />
+      <stop offset="50%" stop-color="#0F1522" />
+      <stop offset="100%" stop-color="#0A0E16" />
+    </linearGradient>
+    <radialGradient id="glowGold" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#C89B3C" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#C89B3C" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="72%" cy="32%" r="38%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgGrad)" />
+  <rect width="1280" height="720" fill="url(#grid)" />
+  <rect width="1280" height="720" fill="url(#glowGold)" />
+  <rect width="1280" height="720" fill="url(#glowBlue)" />
+
+  <!-- Connecting Strategy Vector Lines -->
+  <g stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" fill="none">
+    <path d="M 270 210 L 520 320 L 640 360" />
+    <path d="M 270 510 L 520 400 L 640 360" />
+    <path d="M 1010 210 L 760 320 L 640 360" />
+    <path d="M 1010 510 L 760 400 L 640 360" />
+    <circle cx="640" cy="360" r="145" stroke="#C89B3C" stroke-opacity="0.35" stroke-dasharray="6 8" />
+    <circle cx="640" cy="360" r="205" stroke="#38BDF8" stroke-opacity="0.2" />
+  </g>
+
+  <!-- Central Hexagon Crest -->
+  <g transform="translate(640, 360)">
+    <polygon points="0,-96 83,-48 83,48 0,96 -83,48 -83,-48" fill="#101726" stroke="#C89B3C" stroke-width="3" />
+    <polygon points="0,-72 62,-36 62,36 0,72 -62,36 -62,-36" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5" />
+    <text x="0" y="-4" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" letter-spacing="4">AGONiQ</text>
+    <text x="0" y="24" text-anchor="middle" fill="#E8C98B" font-family="monospace" font-size="13" font-weight="600" letter-spacing="2">TEAM CHALLENGE</text>
+  </g>
+
+  <!-- Node Cards -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <!-- Top Left -->
+    <rect x="110" y="160" width="230" height="86" rx="10" fill="#111723" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" />
+    <circle cx="144" cy="203" r="14" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="172" y="198" fill="#7DD3FC" font-family="monospace" font-size="12" font-weight="700">NODE 01</text>
+    <text x="172" y="220" fill="#F5F5F3" font-size="18" font-weight="700">Strategy &amp; Systems</text>
+
+    <!-- Bottom Left -->
+    <rect x="110" y="474" width="230" height="86" rx="10" fill="#111723" stroke="#C89B3C" stroke-opacity="0.45" stroke-width="1.5" />
+    <circle cx="144" cy="517" r="14" fill="#C89B3C" fill-opacity="0.18" stroke="#C89B3C" stroke-width="1.5" />
+    <text x="172" y="512" fill="#E8C98B" font-family="monospace" font-size="12" font-weight="700">NODE 02</text>
+    <text x="172" y="534" fill="#F5F5F3" font-size="18" font-weight="700">Team Coordination</text>
+
+    <!-- Top Right -->
+    <rect x="940" y="160" width="230" height="86" rx="10" fill="#111723" stroke="#C89B3C" stroke-opacity="0.45" stroke-width="1.5" />
+    <circle cx="974" cy="203" r="14" fill="#C89B3C" fill-opacity="0.18" stroke="#C89B3C" stroke-width="1.5" />
+    <text x="1002" y="198" fill="#E8C98B" font-family="monospace" font-size="12" font-weight="700">NODE 03</text>
+    <text x="1002" y="220" fill="#F5F5F3" font-size="18" font-weight="700">Cohort Brackets</text>
+
+    <!-- Bottom Right -->
+    <rect x="940" y="474" width="230" height="86" rx="10" fill="#111723" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" />
+    <circle cx="974" cy="517" r="14" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="1002" y="512" fill="#7DD3FC" font-family="monospace" font-size="12" font-weight="700">NODE 04</text>
+    <text x="1002" y="534" fill="#F5F5F3" font-size="18" font-weight="700">Transparent Scoring</text>
+  </g>
+
+  <!-- Footer Strip -->
+  <rect x="440" y="618" width="400" height="38" rx="6" fill="#101624" stroke="#FFFFFF" stroke-opacity="0.12" />
+  <text x="640" y="642" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="13" letter-spacing="1.5">OPEN COLLEGIATE COHORT CONCEPT</text>
+</svg>

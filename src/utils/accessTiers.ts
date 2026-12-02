@@ -248,7 +248,7 @@ export const DEMO_PRESET_PROFILES: Record<AccessTier, AccessProfile> = {
     roleCategory: 'accredited_investor',
     displayName: 'Kevin Mitchell',
     organization: 'College Company',
-    email: 'kevin@collegeesportsx.com',
+    email: 'info@college.company',
     verified: true,
     avatarColor: 'from-emerald-600 to-teal-500',
     clearanceCode: 'EXEC-T3-UNRESTRICTED',

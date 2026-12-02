@@ -133,12 +133,12 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setErrorMsg(data.error || 'Unable to send your message right now. Please email kevin@collegeesportsx.com directly.');
+        setErrorMsg(data.error || 'Unable to send your message right now. Please email info@college.company directly.');
       } else {
         setSubmitted(true);
       }
     } catch {
-      setErrorMsg('Network error sending your message. You can always write directly to kevin@collegeesportsx.com.');
+      setErrorMsg('Network error sending your message. You can always write directly to info@college.company.');
     } finally {
       setSubmitting(false);
     }
@@ -170,10 +170,10 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
                 <div>
                   <div className="text-sm font-mono uppercase text-neutral-400">Email</div>
                   <a
-                    href="mailto:kevin@collegeesportsx.com"
+                    href="mailto:info@college.company"
                     className="text-base font-semibold text-[#E8C98B] hover:text-white underline underline-offset-2 break-all"
                   >
-                    kevin@collegeesportsx.com
+                    info@college.company
                   </a>
                 </div>
               </div>
@@ -372,8 +372,8 @@ export const PrivacyPage: React.FC<StaticPageProps> = ({ onNavigate }) => (
           <h2 className="text-xl font-display font-bold text-white">3. Your Choices &amp; Contact</h2>
           <p>
             You can ask to review, update, or delete any inquiry or newsletter preference you submitted at any time by writing to{' '}
-            <a href="mailto:kevin@collegeesportsx.com" className="text-[#E8C98B] underline underline-offset-2">
-              kevin@collegeesportsx.com
+            <a href="mailto:info@college.company" className="text-[#E8C98B] underline underline-offset-2">
+              info@college.company
             </a>
             .
           </p>
@@ -417,8 +417,8 @@ export const TermsPage: React.FC<StaticPageProps> = ({ onNavigate }) => (
           <h2 className="text-xl font-display font-bold text-white">3. Contact</h2>
           <p>
             Questions about these terms may be sent to Kevin Mitchell at{' '}
-            <a href="mailto:kevin@collegeesportsx.com" className="text-[#E8C98B] underline underline-offset-2">
-              kevin@collegeesportsx.com
+            <a href="mailto:info@college.company" className="text-[#E8C98B] underline underline-offset-2">
+              info@college.company
             </a>
             .
           </p>

@@ -121,6 +121,7 @@ export const DoorLandingPage: React.FC<DoorLandingPageProps> = ({ door, onNaviga
                     loading="lazy"
                     width={640}
                     height={360}
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
                 </div>

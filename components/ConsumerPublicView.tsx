@@ -115,6 +115,7 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
                   alt="College students participating in a collegiate media production and live event arena"
                   width={800}
                   height={500}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>
