@@ -18,6 +18,7 @@ export interface NewsletterSignupProps {
 
 const TOPIC_OPTIONS = [
   { id: 'learn-courses', label: 'College Creator Academy & Micro-Courses' },
+  { id: 'cca-pilot', label: 'College Creator Academy Pilot' },
   { id: 'nil-taxes', label: 'NIL Money 101 & Family Tax Guides' },
   { id: 'compete-leagues', label: 'Open Campus Competitions (CEX, CDRL, CRL)' },
   { id: 'earn-trust', label: 'Placement Desk & Compliance Updates' },

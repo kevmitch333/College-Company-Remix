@@ -502,8 +502,11 @@ export const App: React.FC = () => {
               <p className="text-base text-neutral-300 max-w-md leading-relaxed">
                 The alternative institution for the general collegiate population — micro-courses for jobs and entrepreneurship, competitions beyond varsity, and compliant ways to earn while you learn.
               </p>
+              <p className="text-sm text-neutral-300 max-w-md leading-relaxed">
+                College Company is a brand of College Esports Brands, a Massachusetts business founded by Kevin Mitchell.
+              </p>
               <div className="text-sm text-neutral-300 space-y-1">
-                <div>Boston, Massachusetts</div>
+                <div>Bridgewater, Massachusetts</div>
                 <div>
                   <a
                     href="mailto:info@college.company"
@@ -621,7 +624,7 @@ export const App: React.FC = () => {
               Development preview — programs, data, and commercial terms are illustrative and subject to verification.
             </p>
             <p className="text-neutral-400">
-              &copy; 2026 College Company. All rights reserved.
+              © 2026 College Esports Brands. College Company is a brand of College Esports Brands.
             </p>
           </div>
         </div>

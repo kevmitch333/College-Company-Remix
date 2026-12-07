@@ -74,6 +74,9 @@ export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
             Founded and led by Kevin Mitchell
           </h2>
           <p className="text-base text-neutral-200 leading-relaxed">
+            College Company is a brand of College Esports Brands, a Massachusetts business founded by Kevin Mitchell.
+          </p>
+          <p className="text-base text-neutral-200 leading-relaxed">
             Kevin Mitchell is a music and entertainment executive and educator based in Boston, Massachusetts. Through College Company, he is uniting practical creator workforce training, open club competitions, and transparent NIL &amp; FTC education so everyday students and their families have clear tools to grow safely.
           </p>
           <p className="text-base text-neutral-300 leading-relaxed">

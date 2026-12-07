@@ -265,6 +265,11 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
               <p className="text-base text-neutral-300">
                 From content and storytelling foundations through live production, business skills, compliance, and workforce launch.
               </p>
+              {program.id === 'college-creator-academy' && (
+                <p className="text-base text-neutral-200 leading-relaxed">
+                  The Academy curriculum is built: 14 courses across 5 tracks, 70 lessons and 84 assignments, ready for pilot delivery.
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -338,6 +343,18 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
               )}
             </div>
           </div>
+        )}
+
+        {/* The College Creator Academy Pilot */}
+        {program.id === 'college-creator-academy' && (
+          <section className="p-6 sm:p-8 rounded-xl bg-[#10141D] border border-white/10 space-y-4">
+            <h2 className="text-2xl font-display font-bold text-white">
+              The College Creator Academy Pilot
+            </h2>
+            <p className="text-base text-neutral-200 leading-relaxed">
+              College Creator Academy is preparing its first pilot cohort for 2027. The pilot will take a first group of college students, student athletes and student creators through the Academy's five tracks, from content basics to contracts, taxes and paid brand work, and will measure completion and student outcomes so the program can expand on evidence. The core Academy is free to students, and students keep their own accounts, content and intellectual property. Students, programs and clubs interested in the pilot can join the updates list below.
+            </p>
+          </section>
         )}
 
         {/* Extra Detailed Modules (NIL Money 101 & Student-First Charter) */}
