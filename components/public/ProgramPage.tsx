@@ -13,7 +13,7 @@ import {
 import { DOOR_META, ProgramItem, getProgramsByDoor } from '../../src/data/programs';
 import { SiteBreadcrumbs, ProgramStatusBadge } from './SiteBreadcrumbs';
 import { BrandTheme, HeadlineText, Reveal } from '../brand/BrandPrimitives';
-import creatorAcademyShowcaseImg from '../../src/assets/images/creator_academy_showcase_1796242849933.jpg';
+const CREATOR_ON_FIELD_IMG = '/assets/aistudio/creator-on-field_23c68e56.jpg';
 
 interface ProgramPageProps {
   program: ProgramItem;
@@ -346,12 +346,11 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
                   <div className="h-full border border-line-strong bg-surface-raised grid grid-cols-1 sm:grid-cols-12">
                     <div className="sm:col-span-6 aspect-[16/9] sm:aspect-auto sm:h-full border-b sm:border-b-0 sm:border-r border-line overflow-hidden">
                       <img
-                        src={creatorAcademyShowcaseImg}
-                        alt="College students presenting a digital creator portfolio and video storyboard showcase to peers and mentors"
+                        src={CREATOR_ON_FIELD_IMG}
+                        alt="Student videographer filming a night college football game from the sideline with a camera on a handheld gimbal"
                         loading="lazy"
                         width={640}
-                        height={360}
-                        referrerPolicy="no-referrer"
+                        height={427}
                         className="w-full h-full object-cover object-center"
                       />
                     </div>

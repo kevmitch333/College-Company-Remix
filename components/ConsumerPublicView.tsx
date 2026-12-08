@@ -14,7 +14,15 @@ import {
   ClosingScatterSignature,
   Reveal,
 } from './brand/BrandPrimitives';
-import heroArenaImg from '../src/assets/images/hero_collegiate_arena_1790396550961.jpg';
+const HERO_IMG = '/assets/aistudio/hero_97af4581.jpg';
+const ESPORTS_TEAM_IMG = '/assets/aistudio/esports-team_1057aa01.jpg';
+const COMPETE_EXPO_IMG = '/assets/aistudio/compete-expo_95ebedda.jpg';
+const DRONE_RACING_IMG = '/assets/aistudio/drone-racing_1c8926f6.jpg';
+const DRONE_WORKSHOP_IMG = '/assets/aistudio/drone-workshop_bee52fb2.jpg';
+const EARN_NIL_SIGNING_IMG = '/assets/aistudio/earn-nil-signing_fcc4ec4f.jpg';
+const NIL_ATHLETE_BASKETBALL_IMG = '/assets/aistudio/nil-athlete-basketball_cc387fce.jpg';
+const NIL_ATHLETE_FOOTBALL_IMG = '/assets/aistudio/nil-athlete-football_1a7f3fda.jpg';
+const PARENTS_GUARDIANS_IMG = '/assets/aistudio/parents-guardians_a0730d45.jpg';
 
 export interface ConsumerPublicViewProps {
   onNavigate: (path: string, hash?: string) => void;
@@ -43,12 +51,28 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
   const trustPrograms = getProgramsByDoor('trust');
   const latestArticles = RESEARCH_WIRE_ITEMS.filter((item) => item.kind === 'article').slice(0, 3);
 
-  const renderHairlineItem = (program: ProgramItem) => (
+  const renderHairlineItem = (program: ProgramItem, showImage = false) => (
     <article
       key={program.id}
       className="border-t border-line pt-6 pb-8 flex flex-col justify-between gap-6"
     >
       <div className="space-y-3">
+        {showImage && (
+          <a
+            href={program.path}
+            onClick={(e) => handleLinkClick(e, program.path)}
+            className="block aspect-[3/2] w-full bg-surface-raised border border-line overflow-hidden mb-4"
+          >
+            <img
+              src={program.image}
+              alt={program.imageAlt}
+              loading="lazy"
+              width={640}
+              height={427}
+              className="w-full h-full object-cover object-center"
+            />
+          </a>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="eyebrow-label">
             {program.doorLabel}
@@ -132,14 +156,13 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
             </div>
 
             <div className="space-y-3">
-              <div className="aspect-[16/10] w-full bg-surface-raised border border-line overflow-hidden">
+              <div className="aspect-[16/9] w-full bg-surface-raised border border-line overflow-hidden">
                 <img
-                  src={heroArenaImg}
-                  alt="College students participating in a collegiate media production and live event arena"
-                  width={800}
-                  height={500}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  src={HERO_IMG}
+                  alt="Four college students walking together across campus at dusk in front of a lit stadium carrying a camera with ring light, headphones, and a laptop"
+                  width={1176}
+                  height={504}
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
               <p className="small-copy">
@@ -184,27 +207,39 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
 
           <Reveal delayMs={150}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
-              {learnPrograms.map(renderHairlineItem)}
+              {learnPrograms.map((program) => renderHairlineItem(program, true))}
             </div>
           </Reveal>
 
           {forParentsProgram && (
             <Reveal delayMs={220}>
-              <div className="border-t-2 border-line-strong pt-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="eyebrow-label">For Parents &amp; Guardians</div>
-                  <p className="voice-quote text-ink">
-                    {forParentsProgram.oneLine}
-                  </p>
+              <div className="border-t-2 border-line-strong pt-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div className="md:col-span-4 aspect-[3/2] w-full bg-surface-raised border border-line overflow-hidden">
+                  <img
+                    src={PARENTS_GUARDIANS_IMG}
+                    alt="Parent and college student reviewing guides together on a laptop at a kitchen table"
+                    loading="lazy"
+                    width={640}
+                    height={427}
+                    className="w-full h-full object-cover object-center"
+                  />
                 </div>
-                <a
-                  href={forParentsProgram.path}
-                  onClick={(e) => handleLinkClick(e, forParentsProgram.path)}
-                  className="cc-btn-primary shrink-0 self-start md:self-center"
-                >
-                  <span>Open For Parents</span>
-                  <ArrowRight size={16} />
-                </a>
+                <div className="md:col-span-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-xl">
+                    <div className="eyebrow-label">For Parents &amp; Guardians</div>
+                    <p className="voice-quote text-ink">
+                      {forParentsProgram.oneLine}
+                    </p>
+                  </div>
+                  <a
+                    href={forParentsProgram.path}
+                    onClick={(e) => handleLinkClick(e, forParentsProgram.path)}
+                    className="cc-btn-primary shrink-0 self-start lg:self-center"
+                  >
+                    <span>Open For Parents</span>
+                    <ArrowRight size={16} />
+                  </a>
+                </div>
               </div>
             </Reveal>
           )}
@@ -341,6 +376,32 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
             </Reveal>
           </div>
 
+          {/* Compete Editorial Photography (CEX / Esports & Arena) */}
+          <Reveal delayMs={200}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="aspect-[3/2] w-full bg-surface-raised border border-line overflow-hidden">
+                <img
+                  src={ESPORTS_TEAM_IMG}
+                  alt="College esports team competing in black-and-orange jerseys with headsets at arena monitors"
+                  loading="lazy"
+                  width={960}
+                  height={640}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="aspect-[3/2] w-full bg-surface-raised border border-line overflow-hidden">
+                <img
+                  src={COMPETE_EXPO_IMG}
+                  alt="College esports player wearing a headset cheering in victory with teammates in an orange-lit arena"
+                  loading="lazy"
+                  width={960}
+                  height={640}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </Reveal>
+
           {/* Ledger Table of all 5 Compete Programs */}
           <Reveal delayMs={220}>
             <div className="overflow-x-auto">
@@ -387,7 +448,7 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
       {/* 6. SPOTLIGHT — FLY (ink)                                          */}
       {/* ================================================================= */}
       <section data-theme="ink" className="cc-section">
-        <div className="cc-container">
+        <div className="cc-container space-y-12">
           <div className="cc-two-col items-center">
             <Reveal>
               <div className="space-y-8">
@@ -425,6 +486,31 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
               </div>
             </Reveal>
           </div>
+
+          <Reveal delayMs={220}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="aspect-[3/2] w-full bg-surface-raised border border-line overflow-hidden">
+                <img
+                  src={DRONE_RACING_IMG}
+                  alt="College FPV drone pilots wearing goggles with controllers racing quadcopters through lit orange indoor gates"
+                  loading="lazy"
+                  width={960}
+                  height={640}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="aspect-[3/2] w-full bg-surface-raised border border-line overflow-hidden">
+                <img
+                  src={DRONE_WORKSHOP_IMG}
+                  alt="Four college engineering students soldering and assembling carbon-fiber FPV racing drones at a workshop table"
+                  loading="lazy"
+                  width={960}
+                  height={640}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -470,9 +556,44 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
             </div>
           </Reveal>
 
+          <Reveal delayMs={190}>
+            <div className="grid grid-cols-1 md:grid-cols-[1.45fr_0.72fr_1.45fr] gap-5 items-stretch">
+              <div className="aspect-[3/2] md:aspect-auto md:h-[300px] lg:h-[360px] w-full bg-surface-raised border border-line overflow-hidden">
+                <img
+                  src={EARN_NIL_SIGNING_IMG}
+                  alt="College student-athlete signing a partnership agreement at a desk while a student camera and audio crew films behind him"
+                  loading="lazy"
+                  width={960}
+                  height={640}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="aspect-[2/3] max-w-xs mx-auto md:max-w-none md:mx-0 md:aspect-auto md:h-[300px] lg:h-[360px] w-full bg-surface-raised border border-line overflow-hidden">
+                <img
+                  src={NIL_ATHLETE_BASKETBALL_IMG}
+                  alt="Portrait of a college women's basketball player in a black number 22 jersey holding a basketball"
+                  loading="lazy"
+                  width={640}
+                  height={960}
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="aspect-[3/2] md:aspect-auto md:h-[300px] lg:h-[360px] w-full bg-surface-raised border border-line overflow-hidden">
+                <img
+                  src={NIL_ATHLETE_FOOTBALL_IMG}
+                  alt="College football player in a navy number 7 jersey seated in a stadium tunnel at night beside a camera on a tripod"
+                  loading="lazy"
+                  width={960}
+                  height={640}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </Reveal>
+
           <Reveal delayMs={220}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
-              {earnPrograms.map(renderHairlineItem)}
+              {earnPrograms.map((program) => renderHairlineItem(program))}
             </div>
           </Reveal>
         </div>
@@ -508,7 +629,7 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
 
           <Reveal delayMs={150}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
-              {trustPrograms.map(renderHairlineItem)}
+              {trustPrograms.map((program) => renderHairlineItem(program))}
             </div>
           </Reveal>
         </div>

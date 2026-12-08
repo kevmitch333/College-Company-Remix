@@ -1,17 +1,18 @@
-import heroArenaImg from '../assets/images/hero_collegiate_arena_1790396550961.jpg';
-import holdingDroneImg from '../assets/images/holding_drone_racing_1790396561471.jpg';
 import mediaBroadcastImg from '../assets/images/media_broadcast_center_1790396570502.jpg';
-import diverseCampusRoomImg from '../assets/images/diverse_boardroom_1791594527458.jpg';
 import executiveGovernanceImg from '../assets/images/executive_boardroom_1790396580943.jpg';
-import nilClearinghouseImg from '../assets/images/nil_clearinghouse_1791594540477.jpg';
-import creatorStudioImg from '../assets/images/creator_studio_1791594557100.jpg';
 import collegeRacingImg from '../assets/images/college_racing_league_1796234228740.jpg';
 import collegeGtaClubImg from '../assets/images/college_gta_club_1796234229405.jpg';
 import nilMoneyWorkshopImg from '../assets/images/nil_money_workshop_1796234230360.jpg';
-import collegeCreatorLabImg from '../assets/images/college_creator_lab_1796234230599.jpg';
-import collegeNilHubImg from '../assets/images/college_nil_hub_1796234232451.jpg';
 import playerNilFamilyImg from '../assets/images/player_nil_family_1796234233158.jpg';
-import agoniqArenaImg from '../assets/images/agoniq_arena_competition_1796242679845.jpg';
+
+const LEARN_ACADEMY_IMG = '/assets/aistudio/learn-academy_42ead1ef.jpg';
+const CREATOR_ON_FIELD_IMG = '/assets/aistudio/creator-on-field_23c68e56.jpg';
+const ESPORTS_TEAM_IMG = '/assets/aistudio/esports-team_1057aa01.jpg';
+const COMPETE_EXPO_IMG = '/assets/aistudio/compete-expo_95ebedda.jpg';
+const DRONE_RACING_IMG = '/assets/aistudio/drone-racing_1c8926f6.jpg';
+const EARN_NIL_SIGNING_IMG = '/assets/aistudio/earn-nil-signing_fcc4ec4f.jpg';
+const NIL_ATHLETE_FOOTBALL_IMG = '/assets/aistudio/nil-athlete-football_1a7f3fda.jpg';
+const PARENTS_GUARDIANS_IMG = '/assets/aistudio/parents-guardians_a0730d45.jpg';
 
 export type DoorKey = 'learn' | 'compete' | 'earn' | 'trust';
 export type ProgramStatus = 'Live' | 'In development' | 'Concept';
@@ -123,8 +124,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Flagship creator-economy workforce curriculum with 5 tracks taking students from content basics to compliance and paid career skills.',
-    image: creatorStudioImg,
-    imageAlt: 'Students collaborating inside a collegiate digital media and creator production lab',
+    image: LEARN_ACADEMY_IMG,
+    imageAlt: 'College student creator filming a video lesson at a dorm desk with a camera, ring light, notebook planner, and laptop',
     whatIsIt:
       'College Creator Academy is the flagship external program of College Company, currently in development. Organized into five structured tracks, its micro-course curriculum moves students step by step from audience storytelling and studio production to brand deal compliance and creative workforce readiness.',
     whoIsItFor:
@@ -250,8 +251,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Clear answers for families on taxes, FTC rules, contracts, and student safety — no account required to read or get in touch.',
-    image: diverseCampusRoomImg,
-    imageAlt: 'Parents, advisors, and campus leaders discussing student guidelines in a university meeting room',
+    image: PARENTS_GUARDIANS_IMG,
+    imageAlt: 'Parent and college student reviewing guides together on a laptop at a kitchen table',
     whatIsIt:
       'A dedicated starting point for parents and guardians evaluating how College Company programs work, what rules protect students, and how taxes, school aid, and disclosure obligations fit together.',
     whoIsItFor:
@@ -305,8 +306,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'Concept',
     oneLine:
       'Collaborative project workshops where students build real media reels, event broadcasts, and brand-safe creative portfolios together.',
-    image: collegeCreatorLabImg,
-    imageAlt: 'Team of college students filming a collaborative video project on campus with camera stabilizer, boom mic, and laptop',
+    image: CREATOR_ON_FIELD_IMG,
+    imageAlt: 'Student videographer filming a night college football game from the sideline with a camera on a gimbal',
     whatIsIt:
       'College Creator Lab is an applied workshop concept companion to College Creator Academy — structured team sprints where small groups of students shoot, edit, produce, and ship real creative projects.',
     whoIsItFor:
@@ -337,8 +338,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'In-person and online competitions, student showcases, and career panels in development for the general collegiate student body and campus clubs — not only varsity rosters.',
-    image: heroArenaImg,
-    imageAlt: 'Collegiate competition and showcase arena stage for College Esports Expo',
+    image: ESPORTS_TEAM_IMG,
+    imageAlt: 'College esports teammates in black-and-orange jerseys wearing headsets and competing at arena monitors',
     whatIsIt:
       'CEX is the flagship competition program in the College Company calendar, currently in development. It brings together competitive tournaments, student production showcases, and workforce panels designed for everyday college students and campus clubs alongside competitive teams.',
     whoIsItFor:
@@ -364,8 +365,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Collegiate FPV drone racing and engineering team challenges built for general students, robotics clubs, and aviation hobbyists.',
-    image: holdingDroneImg,
-    imageAlt: 'Collegiate FPV drone racing course inside a campus event arena',
+    image: DRONE_RACING_IMG,
+    imageAlt: 'College FPV drone pilots wearing goggles with handheld controllers racing quadcopters through lit orange indoor gates',
     whatIsIt:
       'College Drone Racing League (CDRL) is a structured collegiate competition format combining first-person-view (FPV) drone piloting with hands-on hardware tuning, safety protocols, and team engineering.',
     whoIsItFor:
@@ -443,8 +444,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'Concept',
     oneLine:
       'Team-building and skill-challenge competition concept designed to help general student cohorts collaborate and learn together.',
-    image: agoniqArenaImg,
-    imageAlt: 'College student teams collaborating and competing head-to-head around illuminated competition pods inside a crowded collegiate arena',
+    image: COMPETE_EXPO_IMG,
+    imageAlt: 'College esports competitor wearing a headset cheering in victory with teammates in an orange-lit arena',
     whatIsIt:
       'AGONiQ is a team-building and structured competitive concept pairing problem-solving, communication, and digital competition formats for broad campus groups.',
     whoIsItFor:
@@ -474,8 +475,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Disclosed-fee brand placement desk where brands pay the platform fee and students and creators pay zero commission.',
-    image: nilClearinghouseImg,
-    imageAlt: 'Brand partnership placement and Student-First Charter workspace',
+    image: EARN_NIL_SIGNING_IMG,
+    imageAlt: 'College student-athlete signing a partnership agreement at a desk while a student camera and audio crew films behind him',
     whatIsIt:
       'NIL Brand Match is our Placement Desk in development for brand sponsorships and student-creator partnerships. Instead of taking a percentage cut out of a student’s paycheck, our Student-First Charter charges a clearly disclosed service fee to the brand — students and learners pay zero commission.',
     whoIsItFor:
@@ -514,8 +515,8 @@ export const PROGRAMS: ProgramItem[] = [
     status: 'In development',
     oneLine:
       'Central organizer connecting student portfolios, campaign checklists, and compliance resources under the Student-First Charter.',
-    image: collegeNilHubImg,
-    imageAlt: 'College student creator organizing sponsorship deliverables, media kit, and reporting checklists at a campus workspace',
+    image: NIL_ATHLETE_FOOTBALL_IMG,
+    imageAlt: 'College football player in a navy number 7 jersey seated in a stadium tunnel at night beside a camera on a tripod',
     whatIsIt:
       'College NIL Hub is an organizer in development that brings together practical templates, campaign checklists, and earning guides so students and campus advisors can keep agreements, deliverables, and reporting reminders in one place.',
     whoIsItFor:
