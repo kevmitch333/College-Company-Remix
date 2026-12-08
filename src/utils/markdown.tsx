@@ -2,13 +2,11 @@ import React from 'react';
 
 /**
  * Clean, zero-dependency Markdown renderer for Research Wire articles.
- * Handles headings (#, ##, ###), unordered lists (- / *), ordered lists (1.),
- * bold (**text**), italic (*text*), inline code (`code`), and links ([label](url)),
- * including headings/lists mixed inside a single text block.
+ * Reads strictly from semantic theme CSS variables so it renders legibly
+ * on ink, chalk, or cobalt section themes.
  */
 
 function renderInline(text: string): React.ReactNode[] {
-  // Match links, bold (**...**), italic (*...*), or inline code (`...`)
   const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
   const parts = text.split(tokenRegex);
 
@@ -27,7 +25,7 @@ function renderInline(text: string): React.ReactNode[] {
           href={safeHref}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
-          className="text-[#E8C98B] underline underline-offset-2 hover:text-white transition-colors"
+          className="cc-link font-medium"
         >
           {label}
         </a>
@@ -36,7 +34,7 @@ function renderInline(text: string): React.ReactNode[] {
 
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={idx} className="font-semibold text-white">
+        <strong key={idx} className="font-bold text-ink">
           {part.slice(2, -2)}
         </strong>
       );
@@ -44,7 +42,7 @@ function renderInline(text: string): React.ReactNode[] {
 
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
       return (
-        <em key={idx} className="italic text-neutral-200">
+        <em key={idx} className="font-serif italic text-[1.06em] text-ink">
           {part.slice(1, -1)}
         </em>
       );
@@ -54,7 +52,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[0.9em] text-[#E8C98B]"
+          className="px-1.5 py-0.5 bg-surface-raised border border-line text-[0.9em] text-ink font-semibold"
         >
           {part.slice(1, -1)}
         </code>
@@ -82,12 +80,11 @@ export const MarkdownContent: React.FC<{ content: string; className?: string }> 
       continue;
     }
 
-    // Headings
     if (line.startsWith('### ')) {
       blocks.push(
         <h3
           key={`h3-${i}`}
-          className="text-xl sm:text-2xl font-display font-bold text-white pt-4 tracking-tight"
+          className="heading-card pt-6 text-ink"
         >
           {renderInline(line.slice(4))}
         </h3>
@@ -100,7 +97,7 @@ export const MarkdownContent: React.FC<{ content: string; className?: string }> 
       blocks.push(
         <h2
           key={`h2-${i}`}
-          className="text-2xl sm:text-3xl font-display font-bold text-white pt-6 tracking-tight border-b border-white/10 pb-2"
+          className="heading-h2 pt-8 pb-2 border-b border-line text-ink"
         >
           {renderInline(line.slice(3))}
         </h2>
@@ -113,7 +110,7 @@ export const MarkdownContent: React.FC<{ content: string; className?: string }> 
       blocks.push(
         <h2
           key={`h1-${i}`}
-          className="text-2xl sm:text-3xl font-display font-bold text-white pt-6 tracking-tight"
+          className="heading-h2 pt-8 text-ink"
         >
           {renderInline(line.slice(2))}
         </h2>
@@ -122,7 +119,6 @@ export const MarkdownContent: React.FC<{ content: string; className?: string }> 
       continue;
     }
 
-    // Unordered list block
     if (line.startsWith('- ') || line.startsWith('* ')) {
       const items: string[] = [];
       while (i < lines.length) {
@@ -135,16 +131,18 @@ export const MarkdownContent: React.FC<{ content: string; className?: string }> 
         }
       }
       blocks.push(
-        <ul key={`ul-${i}`} className="space-y-2 list-disc pl-6 text-neutral-300 text-base leading-relaxed">
+        <ul key={`ul-${i}`} className="space-y-3 border-t border-line pt-4 max-w-[62ch]">
           {items.map((item, idx) => (
-            <li key={idx}>{renderInline(item)}</li>
+            <li key={idx} className="flex items-start gap-3 text-[17px] leading-[1.55] text-ink">
+              <span aria-hidden="true" className="text-dot font-extrabold mt-[1px]">·</span>
+              <span>{renderInline(item)}</span>
+            </li>
           ))}
         </ul>
       );
       continue;
     }
 
-    // Ordered list block
     if (/^\d+\.\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length) {
@@ -157,16 +155,18 @@ export const MarkdownContent: React.FC<{ content: string; className?: string }> 
         }
       }
       blocks.push(
-        <ol key={`ol-${i}`} className="space-y-2.5 list-decimal pl-6 text-neutral-300 text-base leading-relaxed">
+        <ol key={`ol-${i}`} className="space-y-3 border-t border-line pt-4 max-w-[62ch] tabular-nums">
           {items.map((item, idx) => (
-            <li key={idx}>{renderInline(item)}</li>
+            <li key={idx} className="flex items-start gap-3 text-[17px] leading-[1.55] text-ink">
+              <span className="font-bold text-accent shrink-0 w-5">{idx + 1}.</span>
+              <span>{renderInline(item)}</span>
+            </li>
           ))}
         </ol>
       );
       continue;
     }
 
-    // Paragraph (gather contiguous normal text lines until blank line, heading, or list)
     const paraLines: string[] = [];
     while (i < lines.length) {
       const cur = lines[i].trim();
@@ -184,7 +184,7 @@ export const MarkdownContent: React.FC<{ content: string; className?: string }> 
     }
     if (paraLines.length > 0) {
       blocks.push(
-        <p key={`p-${i}`} className="text-base text-neutral-300 leading-relaxed">
+        <p key={`p-${i}`} className="body-copy text-ink">
           {renderInline(paraLines.join(' '))}
         </p>
       );

@@ -4,6 +4,8 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
+import { getLiveRssFeed, buildSyndicatedRssXml, warmRssCache } from './src/server/rssAggregator.ts';
+import { VALID_SECTOR_IDS } from './src/rssSectors.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -27,18 +29,20 @@ app.use((req, res, next) => {
   next();
 });
 
+const isProd = process.env.NODE_ENV === 'production';
+
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-XSS-Protection', '0');
   res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), payment=()');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  const upgradeDirective = isProd ? ' upgrade-insecure-requests;' : '';
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://college.company https://*.run.app; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-ancestors 'self' https://*.google.com https://*.run.app; upgrade-insecure-requests;"
+    `default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com https://college.company https://*.run.app; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-ancestors 'self' https://*.google.com https://*.run.app;${upgradeDirective}`
   );
   next();
 });
@@ -87,16 +91,64 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString(), port });
 });
 
-app.get(['/rss.xml', '/feed.xml', '/intelligence/rss.xml', '/api/rss'], (_req, res) => {
-  const rssDist = path.resolve(__dirname, 'dist', 'rss.xml');
-  const rssPublic = path.resolve(__dirname, 'public', 'rss.xml');
-  const filePath = fs.existsSync(rssDist) ? rssDist : rssPublic;
-  if (fs.existsSync(filePath)) {
-    res.set('Content-Type', 'application/xml; charset=utf-8');
-    res.set('Cache-Control', 'public, max-age=1800, s-maxage=3600');
-    return res.sendFile(filePath);
+app.get('/api/rss/live', apiRateLimiter, async (req, res) => {
+  try {
+    const rawSector = typeof req.query.sector === 'string' ? req.query.sector.trim().toLowerCase() : '';
+    const sector = rawSector && rawSector !== 'all' ? rawSector : undefined;
+    if (sector && !VALID_SECTOR_IDS.has(sector)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Unknown market sector filter.'
+      });
+    }
+
+    const forceRefresh = req.query.refresh === '1' || req.query.refresh === 'true';
+    const rawLimit = typeof req.query.limit === 'string' ? Number.parseInt(req.query.limit, 10) : NaN;
+    const limit = Number.isFinite(rawLimit) ? rawLimit : 96;
+
+    const payload = await getLiveRssFeed({ sector, forceRefresh, limit });
+    res.set('Cache-Control', forceRefresh ? 'no-store' : 'public, max-age=120, s-maxage=300');
+    return res.json(payload);
+  } catch (err) {
+    console.warn('[RSS] Live feed request error:', err instanceof Error ? err.message : 'unknown error');
+    return res.status(503).json({
+      success: false,
+      error: 'Live sector feeds are temporarily unavailable. Please try again shortly.'
+    });
   }
-  res.status(404).type('text/plain').send('RSS feed not found');
+});
+
+app.get(['/rss.xml', '/feed.xml', '/intelligence/rss.xml', '/api/rss'], apiRateLimiter, async (req, res) => {
+  try {
+    const rawSector = typeof req.query.sector === 'string' ? req.query.sector.trim().toLowerCase() : '';
+    const sector = rawSector && VALID_SECTOR_IDS.has(rawSector) ? rawSector : undefined;
+    const rawScope = typeof req.query.scope === 'string' ? req.query.scope.trim().toLowerCase() : 'all';
+    const scope = rawScope === 'editorial' || rawScope === 'live' ? rawScope : 'all';
+
+    const rawHost = (req.headers['x-forwarded-host'] || req.headers.host || '').toString().split(',')[0].trim();
+    const safeHost = /^[a-z0-9.-]+(?::\d{1,5})?$/i.test(rawHost) ? rawHost : '';
+    const hostNameOnly = safeHost.split(':')[0].toLowerCase();
+    const rawProto = (req.headers['x-forwarded-proto'] || req.protocol || 'https').toString().split(',')[0].trim().toLowerCase();
+    const safeProto = rawProto === 'http' ? 'http' : 'https';
+    const isLocalOrPreview =
+      hostNameOnly === 'localhost' || hostNameOnly === '127.0.0.1' || hostNameOnly.endsWith('.run.app');
+    const siteUrl = isLocalOrPreview ? `${safeProto}://${safeHost}` : 'https://college.company';
+
+    const xml = await buildSyndicatedRssXml({ siteUrl, sector, scope });
+    res.set('Content-Type', 'application/rss+xml; charset=utf-8');
+    res.set('Cache-Control', 'public, max-age=600, s-maxage=900');
+    return res.send(xml);
+  } catch {
+    const rssDist = path.resolve(__dirname, 'dist', 'rss.xml');
+    const rssPublic = path.resolve(__dirname, 'public', 'rss.xml');
+    const filePath = fs.existsSync(rssDist) ? rssDist : rssPublic;
+    if (fs.existsSync(filePath)) {
+      res.set('Content-Type', 'application/rss+xml; charset=utf-8');
+      res.set('Cache-Control', 'public, max-age=600');
+      return res.sendFile(filePath);
+    }
+    return res.status(404).type('text/plain').send('RSS feed not found');
+  }
 });
 
 app.post('/api/contact', apiRateLimiter, (req, res) => {
@@ -385,7 +437,7 @@ async function startServer() {
     return res.sendFile(candidate);
   }
 
-  if (process.env.NODE_ENV === 'production' || hasDist) {
+  if (isProd) {
     app.use(servePrerendered);
     app.use(express.static(distPath));
     app.use((_req, res) => {
@@ -412,6 +464,8 @@ async function startServer() {
 
   const server = app.listen(port, () => {
     console.log(`College Company Full-Stack Server listening on port ${port}`);
+    const warmTimer = setTimeout(() => warmRssCache(), 800);
+    warmTimer.unref();
   });
 
   process.on('SIGTERM', () => {

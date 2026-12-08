@@ -8,7 +8,6 @@ import {
   Radio,
   Mail,
   Rss,
-  Lock,
   MessageSquare,
 } from 'lucide-react';
 import { findRoute, isKnownRoute, normalizePath, RouteDefinition } from './src/routes';
@@ -25,6 +24,13 @@ import { NewsletterSignup } from './components/NewsletterSignup';
 import { CommandPalette } from './components/CommandPalette';
 import { RssSubscriptionModal } from './components/RssSubscriptionModal';
 import { PrivateAccessGateModal } from './components/PrivateAccessGateModal';
+import {
+  HeaderLockup,
+  Wordmark,
+  ScrollProgressBar,
+  HeadlineText,
+  type BrandTheme,
+} from './components/brand/BrandPrimitives';
 import {
   AccessProfile,
   AccessTier,
@@ -44,20 +50,9 @@ const NAV_ITEMS = [
   { label: 'For Institutions & Partners', path: '/institutions' },
 ];
 
-const BrandLogo: React.FC = () => (
-  <span className="inline-flex items-center gap-2.5 select-none">
-    <span className="w-9 h-9 rounded-sm bg-[#161A22] border border-[#C89B3C]/45 flex items-center justify-center shrink-0 font-display font-bold text-base tracking-tighter text-[#E6C387]">
-      CC
-    </span>
-    <span className="font-display text-base sm:text-lg font-bold tracking-[0.14em] text-[#F5F5F3] whitespace-nowrap">
-      COLLEGE COMPANY
-    </span>
-  </span>
-);
-
 function updateDocumentMeta(route: RouteDefinition, notFound: boolean) {
   if (typeof document === 'undefined') return;
-  document.title = notFound ? 'Page Not Found | College Company' : route.title;
+  document.title = notFound ? 'Page Not Found | College.Company' : route.title;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) {
     metaDesc.setAttribute(
@@ -83,6 +78,7 @@ export const App: React.FC = () => {
     return window.location.hash.replace(/^#/, '');
   });
 
+  const [headerTheme, setHeaderTheme] = useState<BrandTheme>('ink');
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isRssModalOpen, setIsRssModalOpen] = useState(false);
@@ -97,6 +93,49 @@ export const App: React.FC = () => {
   useEffect(() => {
     updateDocumentMeta(activeRoute, !known);
   }, [activeRoute, known]);
+
+  // Keep sticky header synced to the [data-theme] section currently beneath it
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let rafId = 0;
+
+    const syncHeaderTheme = () => {
+      rafId = 0;
+      const probeY = 72;
+      const sections = document.querySelectorAll<HTMLElement>(
+        'main section[data-theme], footer[data-theme]'
+      );
+      let nextTheme: BrandTheme = 'ink';
+
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          const val = sec.getAttribute('data-theme');
+          if (val === 'ink' || val === 'chalk' || val === 'cobalt') {
+            nextTheme = val;
+          }
+          break;
+        }
+      }
+      setHeaderTheme((prev) => (prev === nextTheme ? prev : nextTheme));
+    };
+
+    const scheduleSync = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncHeaderTheme);
+    };
+
+    // Initial check after route render settles
+    const initTimer = window.setTimeout(syncHeaderTheme, 40);
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+
+    return () => {
+      window.clearTimeout(initTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
+    };
+  }, [currentPath, currentHash]);
 
   // Listen to browser back / forward & hashchange
   useEffect(() => {
@@ -174,33 +213,47 @@ export const App: React.FC = () => {
   const renderMainContent = () => {
     if (!known) {
       return (
-        <section className="py-16 bg-[#090A0C]">
-          <div className="max-w-[780px] mx-auto px-4 sm:px-6 space-y-6">
-            <h1 className="text-3xl sm:text-4xl font-display font-bold text-white">
-              Page not found
-            </h1>
-            <p className="text-base text-neutral-300 leading-relaxed">
-              We couldn&rsquo;t find a page at <code className="font-mono text-[#E8C98B]">{currentPath}</code>. Explore any of our four doors or return to the homepage.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="/"
-                onClick={(e) => handleLinkClick(e, '/')}
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#C89B3C] hover:bg-[#D4AF37] text-[#090A0C] font-semibold text-base rounded-sm"
-              >
-                <span>Back to Home</span>
-                <ArrowRight size={16} />
-              </a>
-              <a
-                href="/learn"
-                onClick={(e) => handleLinkClick(e, '/learn')}
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#141822] hover:bg-[#1C2232] border border-white/15 text-white text-base rounded-sm"
-              >
-                <span>Explore Learn</span>
-              </a>
+        <>
+          <section data-theme="ink" className="cc-section-compact">
+            <div className="cc-container max-w-[820px] space-y-5">
+              <div className="eyebrow-label">404 · Not found</div>
+              <h1 className="display-h1">
+                <HeadlineText text="Page not found." />
+              </h1>
+              <p className="voice-md text-ink-muted">
+                The address you entered isn&rsquo;t on this campus.
+              </p>
             </div>
-          </div>
-        </section>
+          </section>
+          <section data-theme="chalk" className="cc-section-compact">
+            <div className="cc-container max-w-[820px] space-y-6">
+              <p className="body-copy text-ink">
+                We couldn&rsquo;t find a page at{' '}
+                <code className="px-1.5 py-0.5 bg-surface-raised border border-line font-semibold">
+                  {currentPath}
+                </code>
+                . Explore any of our four doors or return to the homepage.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="/"
+                  onClick={(e) => handleLinkClick(e, '/')}
+                  className="cc-btn-primary"
+                >
+                  <span>Back to home</span>
+                  <ArrowRight size={16} />
+                </a>
+                <a
+                  href="/learn"
+                  onClick={(e) => handleLinkClick(e, '/learn')}
+                  className="cc-btn-secondary"
+                >
+                  <span>Explore Learn</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </>
       );
     }
 
@@ -242,109 +295,120 @@ export const App: React.FC = () => {
 
       case 'intelligence': {
         const subTab = activeRoute.intelligenceSubTab || 'editorial';
+        const headingTitle =
+          subTab === 'editorial'
+            ? 'Research Wire.'
+            : subTab === 'market_wire'
+              ? 'Market Wire.'
+              : 'Newsletter updates.';
+        const headingVoice =
+          subTab === 'editorial'
+            ? 'Plain-English guides for students, parents, and campus partners.'
+            : subTab === 'market_wire'
+              ? 'Live reporting across our six core market sectors.'
+              : 'Updates on pilot cohorts, open clubs, and tax literacy guides.';
+
         return (
-          <section className="py-10 sm:py-14 bg-[#090A0C]">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
-              <SiteBreadcrumbs
-                items={
-                  subTab === 'editorial'
-                    ? [{ label: 'Research Wire' }]
-                    : [
-                        { label: 'Research Wire', href: '/intelligence' },
-                        { label: subTab === 'market_wire' ? 'Market Wire' : 'Newsletter' },
-                      ]
-                }
-                onNavigate={navigateToPath}
-              />
+          <>
+            <section data-theme="ink" className="cc-section-compact">
+              <div className="cc-container space-y-6">
+                <SiteBreadcrumbs
+                  items={
+                    subTab === 'editorial'
+                      ? [{ label: 'Research Wire' }]
+                      : [
+                          { label: 'Research Wire', href: '/intelligence' },
+                          { label: subTab === 'market_wire' ? 'Market Wire' : 'Newsletter' },
+                        ]
+                  }
+                  onNavigate={navigateToPath}
+                />
 
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="text-sm font-mono uppercase tracking-widest text-[#C89B3C] font-semibold">
-                    Guides, Briefings &amp; Feed
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                  <div className="space-y-3 max-w-2xl">
+                    <div className="eyebrow-label">Guides · Briefings · RSS Feed</div>
+                    <h1 className="display-h1">
+                      <HeadlineText text={headingTitle} />
+                    </h1>
+                    <p className="voice-md text-ink-muted">{headingVoice}</p>
                   </div>
-                  <h1 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
-                    {subTab === 'editorial'
-                      ? 'Research Wire'
-                      : subTab === 'market_wire'
-                      ? 'Market Wire'
-                      : 'Newsletter Updates'}
-                  </h1>
-                </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href="/intelligence"
-                    onClick={(e) => handleLinkClick(e, '/intelligence')}
-                    className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-sm text-sm font-mono transition-colors ${
-                      subTab === 'editorial'
-                        ? 'bg-[#C89B3C] text-[#090A0C] font-bold'
-                        : 'bg-[#121622] hover:bg-[#1A2030] text-neutral-200 border border-white/15'
-                    }`}
-                  >
-                    <BookOpen size={15} />
-                    <span>Articles</span>
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href="/intelligence"
+                      onClick={(e) => handleLinkClick(e, '/intelligence')}
+                      aria-current={subTab === 'editorial' ? 'page' : undefined}
+                      className={`cc-chip ${subTab === 'editorial' ? 'is-selected' : ''}`}
+                    >
+                      <BookOpen size={14} />
+                      <span>Articles</span>
+                    </a>
 
-                  <a
-                    href="/intelligence/market-wire"
-                    onClick={(e) => handleLinkClick(e, '/intelligence/market-wire')}
-                    className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-sm text-sm font-mono transition-colors ${
-                      subTab === 'market_wire'
-                        ? 'bg-[#C89B3C] text-[#090A0C] font-bold'
-                        : 'bg-[#121622] hover:bg-[#1A2030] text-neutral-200 border border-white/15'
-                    }`}
-                  >
-                    <Radio size={15} />
-                    <span>Market Wire</span>
-                  </a>
+                    <a
+                      href="/intelligence/market-wire"
+                      onClick={(e) => handleLinkClick(e, '/intelligence/market-wire')}
+                      aria-current={subTab === 'market_wire' ? 'page' : undefined}
+                      className={`cc-chip ${subTab === 'market_wire' ? 'is-selected' : ''}`}
+                    >
+                      <Radio size={14} />
+                      <span>Market Wire</span>
+                    </a>
 
-                  <a
-                    href="/intelligence/newsletter"
-                    onClick={(e) => handleLinkClick(e, '/intelligence/newsletter')}
-                    className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-sm text-sm font-mono transition-colors ${
-                      subTab === 'newsletter'
-                        ? 'bg-[#C89B3C] text-[#090A0C] font-bold'
-                        : 'bg-[#121622] hover:bg-[#1A2030] text-neutral-200 border border-white/15'
-                    }`}
-                  >
-                    <Mail size={15} />
-                    <span>Newsletter</span>
-                  </a>
+                    <a
+                      href="/intelligence/newsletter"
+                      onClick={(e) => handleLinkClick(e, '/intelligence/newsletter')}
+                      aria-current={subTab === 'newsletter' ? 'page' : undefined}
+                      className={`cc-chip ${subTab === 'newsletter' ? 'is-selected' : ''}`}
+                    >
+                      <Mail size={14} />
+                      <span>Newsletter</span>
+                    </a>
 
-                  <button
-                    type="button"
-                    onClick={() => setIsRssModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-sm text-sm font-mono bg-[#141824] hover:bg-[#1D2232] text-[#E8C98B] border border-[#C89B3C]/40 cursor-pointer"
-                  >
-                    <Rss size={15} />
-                    <span>RSS</span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsRssModalOpen(true)}
+                      className="cc-btn-secondary"
+                    >
+                      <Rss size={14} />
+                      <span>RSS</span>
+                    </button>
+                  </div>
                 </div>
               </div>
+            </section>
 
-              {subTab === 'editorial' && (
-                <BlogEditorialSection initialArticleId={currentHash || undefined} />
-              )}
-              {subTab === 'market_wire' && <MarketIntelligenceFeed />}
-              {subTab === 'newsletter' && <NewsletterSignup variant="card" />}
-            </div>
-          </section>
+            <section data-theme="chalk" className="cc-section-compact">
+              <div className="cc-container">
+                {subTab === 'editorial' && (
+                  <BlogEditorialSection initialArticleId={currentHash || undefined} />
+                )}
+                {subTab === 'market_wire' && <MarketIntelligenceFeed />}
+                {subTab === 'newsletter' && (
+                  <div className="max-w-3xl">
+                    <NewsletterSignup variant="card" />
+                  </div>
+                )}
+              </div>
+            </section>
+          </>
         );
       }
 
       case 'login':
         return (
-          <section className="py-12 sm:py-16 bg-[#090A0C]">
-            <div className="max-w-[680px] mx-auto px-4 sm:px-6 space-y-6">
-              <SiteBreadcrumbs items={[{ label: 'Member Sign In' }]} onNavigate={navigateToPath} />
-
-              <div className="p-6 sm:p-8 rounded-xl bg-[#10141D] border border-white/15 space-y-4">
-                <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-[#E8C98B]">
-                  <Lock size={15} className="text-[#C89B3C]" />
-                  <span>Partner &amp; Coordinator Workspace</span>
-                </div>
-                <h1 className="text-3xl font-display font-bold text-white">Member Sign In</h1>
-                <p className="text-base text-neutral-200 leading-relaxed">
+          <>
+            <section data-theme="ink" className="cc-section-compact">
+              <div className="cc-container max-w-[780px] space-y-5">
+                <SiteBreadcrumbs items={[{ label: 'Member Sign In' }]} onNavigate={navigateToPath} />
+                <div className="eyebrow-label">Partner &amp; coordinator workspace</div>
+                <h1 className="display-h1">
+                  <HeadlineText text="Member sign in." />
+                </h1>
+              </div>
+            </section>
+            <section data-theme="chalk" className="cc-section-compact">
+              <div className="cc-container max-w-[780px] space-y-6">
+                <p className="body-copy text-ink">
                   All public guides, courses, programs, and contact forms on College Company are open without an account. Sign in here only if you have an authorized partner or coordinator workspace credential.
                 </p>
 
@@ -352,22 +416,22 @@ export const App: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsLoginModalOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-[#C89B3C] hover:bg-[#D4AF37] text-[#090A0C] font-semibold text-base rounded-sm transition-colors cursor-pointer"
+                    className="cc-btn-primary"
                   >
-                    <span>Open Sign-In Dialog</span>
-                    <ArrowRight size={17} />
+                    <span>Open sign-in dialog</span>
+                    <ArrowRight size={16} />
                   </button>
                   <a
                     href="/"
                     onClick={(e) => handleLinkClick(e, '/')}
-                    className="inline-flex items-center justify-center min-h-[48px] px-5 py-3 bg-[#161B26] hover:bg-[#1E2636] border border-white/15 text-white font-medium text-base rounded-sm transition-colors"
+                    className="cc-btn-secondary"
                   >
-                    Return to Public Site
+                    Return to public site
                   </a>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
+          </>
         );
 
       default:
@@ -376,32 +440,41 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#090A0C] text-[#F5F5F3] font-sans selection:bg-[#C89B3C]/25 selection:text-white flex flex-col antialiased">
+    <div className="min-h-screen bg-brand-ink text-brand-chalk font-sans flex flex-col antialiased">
+      {/* 3px fixed tangerine scroll progress bar */}
+      <ScrollProgressBar />
+
       {/* Skip to Main Content Link for Keyboard Users */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2 focus:bg-[#C89B3C] focus:text-[#090A0C] focus:font-bold focus:rounded"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] cc-btn-primary"
       >
         Skip to main content
       </a>
 
       {/* =================================================================== */}
-      {/* PERSISTENT HEADER (Clean at 320px through 1440px, zero overlap) */}
+      {/* PERSISTENT HEADER — tracks current section's data-theme             */}
       {/* =================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#090A0C]/95 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
-          {/* Logo */}
+      <header
+        data-theme={headerTheme}
+        className="sticky top-[3px] z-40 border-b border-line transition-colors duration-200 ease-brand"
+      >
+        <div
+          className="cc-container h-[68px] flex items-center justify-between gap-4"
+          style={{ paddingInline: 'clamp(20px, 6vw, 96px)' }}
+        >
+          {/* Lockup top-left with dot-diameter clear space */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="inline-flex items-center min-h-[44px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C] rounded"
-            aria-label="College Company Home"
+            className="inline-flex items-center min-h-[44px] py-1 pr-2 text-[15px] sm:text-[16px] shrink-0"
+            aria-label="College.Company Home"
           >
-            <BrandLogo />
+            <HeaderLockup />
           </a>
 
-          {/* Desktop Navigation (lg: 1024px+ fits cleanly on 1 line) */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
+          {/* Desktop Navigation — Inter 600 14px */}
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 currentPath === item.path ||
@@ -412,8 +485,10 @@ export const App: React.FC = () => {
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`inline-flex items-center min-h-[44px] text-sm font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C] rounded px-1 ${
-                    isActive ? 'text-[#E8C98B] font-semibold' : 'text-neutral-200 hover:text-white'
+                  className={`inline-flex items-center min-h-[44px] text-[14px] font-semibold whitespace-nowrap transition-opacity ${
+                    isActive
+                      ? 'text-ink underline underline-offset-[8px] decoration-2 decoration-rule opacity-100'
+                      : 'text-ink opacity-75 hover:opacity-100'
                   }`}
                 >
                   {item.label}
@@ -422,15 +497,15 @@ export const App: React.FC = () => {
             })}
           </nav>
 
-          {/* Right Controls: Search + Mobile Menu Toggle */}
+          {/* Right Controls: Search pill + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search programs and pages"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-3 rounded-sm bg-[#141822] hover:bg-[#1C2232] border border-white/15 hover:border-[#C89B3C]/50 text-neutral-200 hover:text-white text-sm font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C]"
+              className="cc-btn-secondary !min-h-[40px] !px-3.5 text-[14px]"
             >
-              <Search size={16} className="text-[#C89B3C]" />
+              <Search size={15} />
               <span className="hidden sm:inline">Search</span>
             </button>
 
@@ -440,9 +515,9 @@ export const App: React.FC = () => {
               aria-expanded={isMobileNavOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={isMobileNavOpen ? 'Close menu' : 'Open menu'}
-              className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-sm bg-[#141822] border border-white/15 text-neutral-200 hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C]"
+              className="lg:hidden cc-btn-secondary !min-w-[44px] !min-h-[44px] !px-0"
             >
-              {isMobileNavOpen ? <X size={20} /> : <Menu size={20} />}
+              {isMobileNavOpen ? <X size={19} /> : <Menu size={19} />}
             </button>
           </div>
         </div>
@@ -453,7 +528,8 @@ export const App: React.FC = () => {
             id="mobile-navigation-drawer"
             ref={mobileMenuRef}
             aria-label="Mobile navigation"
-            className="lg:hidden bg-[#0D1017] border-t border-white/10 px-4 py-4 flex flex-col gap-1 max-h-[80vh] overflow-y-auto"
+            className="lg:hidden bg-surface border-t border-line py-4 flex flex-col max-h-[80vh] overflow-y-auto"
+            style={{ paddingInline: 'clamp(20px, 6vw, 96px)' }}
           >
             {NAV_ITEMS.map((item) => {
               const isActive =
@@ -465,11 +541,12 @@ export const App: React.FC = () => {
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center min-h-[44px] px-3 py-2.5 rounded-sm text-base font-medium border-b border-white/[0.06] last:border-b-0 ${
-                    isActive ? 'text-[#E8C98B] bg-white/[0.04]' : 'text-neutral-100 hover:bg-white/[0.04]'
+                  className={`flex items-center justify-between min-h-[48px] py-2.5 text-[16px] font-semibold border-b border-line last:border-b-0 ${
+                    isActive ? 'text-accent' : 'text-ink'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <ArrowRight size={16} className="opacity-60" />
                 </a>
               );
             })}
@@ -478,39 +555,47 @@ export const App: React.FC = () => {
       </header>
 
       {/* =================================================================== */}
-      {/* MAIN CONTENT */}
+      {/* MAIN CONTENT                                                        */}
       {/* =================================================================== */}
       <main id="main-content" className="flex-grow overflow-x-hidden">
         {renderMainContent()}
       </main>
 
       {/* =================================================================== */}
-      {/* PERSISTENT FOOTER */}
+      {/* PERSISTENT FOOTER (ink theme)                                       */}
       {/* =================================================================== */}
-      <footer className="bg-[#07080B] border-t border-white/10 py-12">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+      <footer
+        data-theme="ink"
+        className="border-t border-line"
+        style={{
+          paddingBlock: 'clamp(48px, 6vw, 88px)',
+          paddingInline: 'clamp(20px, 6vw, 96px)',
+        }}
+      >
+        <div className="cc-container space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-line">
             {/* Brand & Location */}
-            <div className="md:col-span-5 space-y-4">
+            <div className="md:col-span-5 space-y-5">
               <a
                 href="/"
                 onClick={(e) => handleLinkClick(e, '/')}
-                className="inline-flex items-center min-h-[44px]"
+                className="inline-flex items-center min-h-[44px] text-[28px] leading-none"
+                aria-label="College.Company Home"
               >
-                <BrandLogo />
+                <Wordmark />
               </a>
-              <p className="text-base text-neutral-300 max-w-md leading-relaxed">
+              <p className="body-copy-sm text-ink-muted">
                 The alternative institution for the general collegiate population — micro-courses for jobs and entrepreneurship, competitions beyond varsity, and compliant ways to earn while you learn.
               </p>
-              <p className="text-sm text-neutral-300 max-w-md leading-relaxed">
+              <p className="text-[14px] text-ink leading-relaxed max-w-[52ch]">
                 College Company is a brand of College Esports Brands, a Massachusetts business founded by Kevin Mitchell.
               </p>
-              <div className="text-sm text-neutral-300 space-y-1">
-                <div>Bridgewater, Massachusetts</div>
+              <div className="text-[14px] text-ink-muted space-y-1 pt-1">
+                <div>Boston area, Massachusetts</div>
                 <div>
                   <a
                     href="mailto:info@college.company"
-                    className="text-[#E8C98B] hover:text-white underline underline-offset-2"
+                    className="cc-link font-medium"
                   >
                     info@college.company
                   </a>
@@ -520,10 +605,8 @@ export const App: React.FC = () => {
 
             {/* Four Doors */}
             <div className="md:col-span-2 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#E8C98B] font-semibold">
-                Programs
-              </div>
-              <ul className="space-y-1">
+              <div className="eyebrow-label">Programs</div>
+              <ul className="space-y-0.5">
                 {[
                   { label: 'Learn', path: '/learn' },
                   { label: 'Compete', path: '/compete' },
@@ -534,7 +617,7 @@ export const App: React.FC = () => {
                     <a
                       href={link.path}
                       onClick={(e) => handleLinkClick(e, link.path)}
-                      className="inline-flex items-center min-h-[44px] text-base text-neutral-300 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] text-[15px] text-ink-muted hover:text-ink transition-colors"
                     >
                       {link.label}
                     </a>
@@ -545,10 +628,8 @@ export const App: React.FC = () => {
 
             {/* Info & Legal */}
             <div className="md:col-span-3 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#E8C98B] font-semibold">
-                Organization
-              </div>
-              <ul className="space-y-1">
+              <div className="eyebrow-label">Organization</div>
+              <ul className="space-y-0.5">
                 {[
                   { label: 'About', path: '/about' },
                   { label: 'Contact', path: '/contact' },
@@ -561,7 +642,7 @@ export const App: React.FC = () => {
                     <a
                       href={link.path}
                       onClick={(e) => handleLinkClick(e, link.path)}
-                      className="inline-flex items-center min-h-[44px] text-base text-neutral-300 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] text-[15px] text-ink-muted hover:text-ink transition-colors"
                     >
                       {link.label}
                     </a>
@@ -572,15 +653,13 @@ export const App: React.FC = () => {
 
             {/* Wire & Feedback */}
             <div className="md:col-span-2 space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#E8C98B] font-semibold">
-                Updates
-              </div>
-              <ul className="space-y-1">
+              <div className="eyebrow-label">Updates</div>
+              <ul className="space-y-0.5">
                 <li>
                   <a
                     href="/intelligence"
                     onClick={(e) => handleLinkClick(e, '/intelligence')}
-                    className="inline-flex items-center min-h-[44px] text-base text-neutral-300 hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-[40px] text-[15px] text-ink-muted hover:text-ink transition-colors"
                   >
                     Research Wire
                   </a>
@@ -589,7 +668,7 @@ export const App: React.FC = () => {
                   <a
                     href="/intelligence/market-wire"
                     onClick={(e) => handleLinkClick(e, '/intelligence/market-wire')}
-                    className="inline-flex items-center min-h-[44px] text-base text-neutral-300 hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-[40px] text-[15px] text-ink-muted hover:text-ink transition-colors"
                   >
                     Market Wire
                   </a>
@@ -599,18 +678,18 @@ export const App: React.FC = () => {
                     href="/rss.xml"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-base text-neutral-300 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] text-[15px] text-ink-muted hover:text-ink transition-colors"
                   >
-                    <Rss size={15} className="text-[#C89B3C]" />
+                    <Rss size={14} className="text-accent" />
                     <span>RSS</span>
                   </a>
                 </li>
                 <li>
                   <a
                     href="mailto:info@college.company?subject=Feedback%20on%20College%20Company%20Site"
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-base text-[#E8C98B] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] text-[15px] text-ink hover:text-accent transition-colors"
                   >
-                    <MessageSquare size={15} />
+                    <MessageSquare size={14} />
                     <span>Was this page helpful?</span>
                   </a>
                 </li>
@@ -619,11 +698,11 @@ export const App: React.FC = () => {
           </div>
 
           {/* Mandatory Development Preview Notice & Copyright */}
-          <div className="space-y-2 text-sm text-neutral-300">
-            <p className="font-medium text-neutral-200">
+          <div className="space-y-2">
+            <p className="small-copy !text-ink">
               Development preview — programs, data, and commercial terms are illustrative and subject to verification.
             </p>
-            <p className="text-neutral-400">
+            <p className="small-copy">
               © 2026 College Esports Brands. College Company is a brand of College Esports Brands.
             </p>
           </div>
@@ -631,7 +710,7 @@ export const App: React.FC = () => {
       </footer>
 
       {/* =================================================================== */}
-      {/* ACCESSIBLE SEARCH & MODALS */}
+      {/* ACCESSIBLE SEARCH & MODALS                                          */}
       {/* =================================================================== */}
       <CommandPalette
         isOpen={isSearchOpen}

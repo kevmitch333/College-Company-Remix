@@ -18,13 +18,13 @@ export const SiteBreadcrumbs: React.FC<{
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-neutral-300 mb-6">
-      <ol className="flex flex-wrap items-center gap-1.5">
+    <nav aria-label="Breadcrumb" className="text-[14px] font-medium text-ink-muted mb-6">
+      <ol className="flex flex-wrap items-center gap-1">
         <li>
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="inline-flex items-center min-h-[44px] px-1.5 text-neutral-300 hover:text-[#E8C98B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C] rounded transition-colors"
+            className="inline-flex items-center min-h-[40px] px-1 text-ink-muted hover:text-ink underline-offset-4 hover:underline transition-colors"
           >
             Home
           </a>
@@ -33,22 +33,22 @@ export const SiteBreadcrumbs: React.FC<{
           const isLast = idx === items.length - 1;
           return (
             <React.Fragment key={`${item.label}-${idx}`}>
-              <li aria-hidden="true" className="text-neutral-500">
-                <ChevronRight size={15} />
+              <li aria-hidden="true" className="text-ink-muted opacity-60">
+                <ChevronRight size={14} />
               </li>
               <li>
                 {item.href && !isLast ? (
                   <a
                     href={item.href}
                     onClick={(e) => handleLinkClick(e, item.href!)}
-                    className="inline-flex items-center min-h-[44px] px-1.5 text-neutral-300 hover:text-[#E8C98B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C] rounded transition-colors"
+                    className="inline-flex items-center min-h-[40px] px-1 text-ink-muted hover:text-ink underline-offset-4 hover:underline transition-colors"
                   >
                     {item.label}
                   </a>
                 ) : (
                   <span
                     aria-current={isLast ? 'page' : undefined}
-                    className="inline-flex items-center min-h-[44px] px-1.5 text-white font-medium"
+                    className="inline-flex items-center min-h-[40px] px-1 text-ink font-semibold"
                   >
                     {item.label}
                   </span>
@@ -62,28 +62,11 @@ export const SiteBreadcrumbs: React.FC<{
   );
 };
 
+/**
+ * Approved Tag primitive: pill outline 1.5px currentColor, Inter 700 12px.
+ * Uses "Proposed" on any program not yet operating.
+ */
 export const ProgramStatusBadge: React.FC<{ status: ProgramStatus }> = ({ status }) => {
-  const styles: Record<ProgramStatus, string> = {
-    Live: 'bg-emerald-950/60 text-[#68D391] border-[#68D391]/40',
-    'In development': 'bg-[#C89B3C]/15 text-[#E8C98B] border-[#C89B3C]/40',
-    Concept: 'bg-sky-950/50 text-[#7DD3FC] border-[#38BDF8]/35',
-  };
-
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-semibold border ${styles[status]}`}
-    >
-      <span
-        aria-hidden="true"
-        className={`w-1.5 h-1.5 rounded-full ${
-          status === 'Live'
-            ? 'bg-[#68D391]'
-            : status === 'In development'
-            ? 'bg-[#E8C98B]'
-            : 'bg-[#7DD3FC]'
-        }`}
-      />
-      <span>Status: {status}</span>
-    </span>
-  );
+  const label = status === 'Live' ? 'Live' : `Proposed · ${status}`;
+  return <span className="cc-tag">{label}</span>;
 };

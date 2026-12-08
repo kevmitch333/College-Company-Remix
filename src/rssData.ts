@@ -256,7 +256,7 @@ export function generateRssXml(items: RssItem[] = RSS_ITEMS): string {
     <language>en-us</language>
     <lastBuildDate>${buildDate}</lastBuildDate>
     <pubDate>${items[0]?.pubDate || buildDate}</pubDate>
-    <copyright>Copyright 2026 College Company. All rights reserved.</copyright>
+    <copyright>© 2026 College Esports Brands. College Company is a brand of College Esports Brands.</copyright>
     <managingEditor>info@college.company (Kevin Mitchell)</managingEditor>
     <webMaster>info@college.company (Kevin Mitchell)</webMaster>
     <docs>https://www.rssboard.org/rss-specification</docs>

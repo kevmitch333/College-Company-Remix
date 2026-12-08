@@ -1,9 +1,19 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { DOOR_META, getProgramsByDoor, ProgramItem } from '../src/data/programs';
 import { RESEARCH_WIRE_ITEMS } from '../src/rssData';
 import { ProgramStatusBadge } from './public/SiteBreadcrumbs';
 import { NewsletterSignup } from './NewsletterSignup';
+import {
+  BrandMark,
+  SignalDot,
+  HeadlineText,
+  ConstituentList,
+  StrikeList,
+  PillarGeometricGraphic,
+  ClosingScatterSignature,
+  Reveal,
+} from './brand/BrandPrimitives';
 import heroArenaImg from '../src/assets/images/hero_collegiate_arena_1790396550961.jpg';
 
 export interface ConsumerPublicViewProps {
@@ -33,14 +43,14 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
   const trustPrograms = getProgramsByDoor('trust');
   const latestArticles = RESEARCH_WIRE_ITEMS.filter((item) => item.kind === 'article').slice(0, 3);
 
-  const renderProgramCard = (program: ProgramItem) => (
+  const renderHairlineItem = (program: ProgramItem) => (
     <article
       key={program.id}
-      className="bg-[#10141D] border border-white/10 hover:border-[#C89B3C]/50 rounded-xl p-6 flex flex-col justify-between gap-4 transition-colors shadow-lg"
+      className="border-t border-line pt-6 pb-8 flex flex-col justify-between gap-6"
     >
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#E8C98B]">
+          <span className="eyebrow-label">
             {program.doorLabel}
             {program.badge ? ` · ${program.badge}` : ''}
             {program.flagship ? ' · Flagship' : ''}
@@ -48,68 +58,81 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
           <ProgramStatusBadge status={program.status} />
         </div>
 
-        <h3 className="text-xl font-display font-bold text-white leading-snug">
-          {program.name}
+        <h3 className="heading-card">
+          <a
+            href={program.path}
+            onClick={(e) => handleLinkClick(e, program.path)}
+            className="hover:text-accent transition-colors"
+          >
+            {program.name}
+          </a>
         </h3>
 
-        <p className="text-base text-neutral-300 leading-relaxed">{program.oneLine}</p>
+        <p className="body-copy-sm text-ink-muted">{program.oneLine}</p>
       </div>
 
-      <a
-        href={program.path}
-        onClick={(e) => handleLinkClick(e, program.path)}
-        className="inline-flex items-center justify-between min-h-[44px] px-4 py-2.5 rounded-sm bg-[#161B26] hover:bg-[#1E2636] border border-white/15 hover:border-[#C89B3C]/50 text-white text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C]"
-      >
-        <span>Learn More</span>
-        <ArrowRight size={16} className="text-[#E8C98B]" />
-      </a>
+      <div>
+        <a
+          href={program.path}
+          onClick={(e) => handleLinkClick(e, program.path)}
+          className="inline-flex items-center gap-2 min-h-[44px] text-[15px] font-bold text-ink hover:text-accent transition-colors"
+        >
+          <span>Learn more</span>
+          <ArrowRight size={16} />
+        </a>
+      </div>
     </article>
   );
 
   return (
-    <div className="bg-[#090A0C] text-[#F5F5F3]">
-      {/* ===================================================================== */}
-      {/* 1. HERO SECTION */}
-      {/* ===================================================================== */}
-      <section className="py-12 sm:py-16 lg:py-20 border-b border-white/[0.08] bg-grid-subtle">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="text-sm font-mono uppercase tracking-widest text-[#E8C98B] font-semibold">
-                College Company · Learn · Compete · Earn · Trust
+    <div>
+      {/* ================================================================= */}
+      {/* 1. HERO (ink)                                                     */}
+      {/* ================================================================= */}
+      <section data-theme="ink" className="cc-section">
+        <div className="cc-container space-y-12">
+          <div className="cc-two-col items-center">
+            <div className="space-y-7">
+              <div className="flex items-center gap-4">
+                <BrandMark size={48} decorative />
+                <span className="eyebrow-label">Learn · Compete · Earn · Trust</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-display font-bold text-white tracking-tight leading-[1.1]">
-                Learn a skill. Join a team. Earn from both.
+              <h1 className="display-hero-compact">
+                Learn a skill. Join a team. Earn from both
+                <SignalDot />
               </h1>
 
-              <p className="text-base sm:text-lg text-neutral-200 leading-relaxed max-w-2xl">
+              <p className="voice-md text-ink-muted">
+                College is more than a campus.
+              </p>
+
+              <p className="body-copy text-ink-muted">
                 College Company is the alternative institution for the general collegiate population — micro-courses for jobs and entrepreneurship, competitions beyond varsity, and compliant ways to earn while you learn.
               </p>
 
-              {/* Hero CTAs: 1 Primary, 1 Secondary */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#learn"
                   onClick={scrollToLearn}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-[#C89B3C] hover:bg-[#D4AF37] text-[#090A0C] font-semibold text-base rounded-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="cc-btn-primary"
                 >
-                  <span>Explore Programs</span>
-                  <ArrowRight size={18} />
+                  <span>Explore programs</span>
+                  <ArrowRight size={17} />
                 </a>
 
                 <a
                   href="/institutions"
                   onClick={(e) => handleLinkClick(e, '/institutions')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-[#141822] hover:bg-[#1C2232] border border-white/20 text-white font-semibold text-base rounded-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C]"
+                  className="cc-btn-secondary"
                 >
                   <span>For Institutions &amp; Partners</span>
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden border border-white/15 aspect-[16/10] bg-[#10141D] shadow-2xl">
+            <div className="space-y-3">
+              <div className="aspect-[16/10] w-full bg-surface-raised border border-line overflow-hidden">
                 <img
                   src={heroArenaImg}
                   alt="College students participating in a collegiate media production and live event arena"
@@ -119,256 +142,491 @@ export const ConsumerPublicView: React.FC<ConsumerPublicViewProps> = ({ onNaviga
                   className="w-full h-full object-cover"
                 />
               </div>
+              <p className="small-copy">
+                Development preview · all unlaunched programs marked Proposed.
+              </p>
             </div>
+          </div>
+
+          <div className="border-t border-line pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <ConstituentList />
+            <span className="cc-tag self-start sm:self-auto">Development preview</span>
           </div>
         </div>
       </section>
 
-      {/* ===================================================================== */}
-      {/* 2. DOOR 1 — LEARN */}
-      {/* ===================================================================== */}
-      <section id="learn" className="py-12 sm:py-16 border-b border-white/[0.08]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-sm font-mono uppercase tracking-widest text-[#C89B3C] font-semibold">
-                {DOOR_META.learn.eyebrow}
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-display font-bold text-white tracking-tight">
-                {DOOR_META.learn.headline}
-              </h2>
-              <p className="text-base text-neutral-300 leading-relaxed">
-                {DOOR_META.learn.description}
-              </p>
-            </div>
-            <a
-              href="/learn"
-              onClick={(e) => handleLinkClick(e, '/learn')}
-              className="inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-[#E8C98B] hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C] rounded px-1"
-            >
-              <span>All Learn Programs</span>
-              <ArrowRight size={16} />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {learnPrograms.map(renderProgramCard)}
-          </div>
-
-          {/* Visible Entry Point for Parents & Guardians */}
-          {forParentsProgram && (
-            <div className="p-6 rounded-xl bg-[#101520] border border-[#C89B3C]/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1.5 max-w-2xl">
-                <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-[#E8C98B] font-semibold">
-                  <Users size={16} />
-                  <span>For Parents &amp; Guardians</span>
-                </div>
-                <p className="text-base text-neutral-200 leading-relaxed">
-                  {forParentsProgram.oneLine}
+      {/* ================================================================= */}
+      {/* 2. DOOR 1 — LEARN (chalk)                                         */}
+      {/* ================================================================= */}
+      <section id="learn" data-theme="chalk" className="cc-section">
+        <div className="cc-container space-y-12">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="space-y-4 max-w-3xl">
+                <div className="eyebrow-label">{DOOR_META.learn.eyebrow}</div>
+                <h2 className="display-h1">
+                  <HeadlineText text={DOOR_META.learn.headline} />
+                </h2>
+                <p className="body-copy text-ink-muted">
+                  {DOOR_META.learn.description}
                 </p>
               </div>
               <a
-                href={forParentsProgram.path}
-                onClick={(e) => handleLinkClick(e, forParentsProgram.path)}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm bg-[#161E2E] hover:bg-[#1F2A40] border border-[#C89B3C]/50 text-[#E8C98B] hover:text-white font-semibold text-base transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B3C]"
+                href="/learn"
+                onClick={(e) => handleLinkClick(e, '/learn')}
+                className="cc-btn-secondary shrink-0 self-start md:self-end"
               >
-                <span>Open For Parents</span>
-                <ArrowRight size={16} />
+                <span>All Learn programs</span>
+                <ArrowRight size={15} />
               </a>
             </div>
+          </Reveal>
+
+          <Reveal delayMs={150}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+              {learnPrograms.map(renderHairlineItem)}
+            </div>
+          </Reveal>
+
+          {forParentsProgram && (
+            <Reveal delayMs={220}>
+              <div className="border-t-2 border-line-strong pt-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="eyebrow-label">For Parents &amp; Guardians</div>
+                  <p className="voice-quote text-ink">
+                    {forParentsProgram.oneLine}
+                  </p>
+                </div>
+                <a
+                  href={forParentsProgram.path}
+                  onClick={(e) => handleLinkClick(e, forParentsProgram.path)}
+                  className="cc-btn-primary shrink-0 self-start md:self-center"
+                >
+                  <span>Open For Parents</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </Reveal>
           )}
         </div>
       </section>
 
-      {/* ===================================================================== */}
-      {/* 3. DOOR 2 — COMPETE */}
-      {/* ===================================================================== */}
-      <section id="compete" className="py-12 sm:py-16 border-b border-white/[0.08] bg-[#0B0D12]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-sm font-mono uppercase tracking-widest text-[#38BDF8] font-semibold">
-                {DOOR_META.compete.eyebrow}
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-display font-bold text-white tracking-tight">
-                Open to every student, not just varsity.
-              </h2>
-              <p className="text-base text-neutral-300 leading-relaxed">
-                {DOOR_META.compete.description}
-              </p>
-            </div>
-            <a
-              href="/compete"
-              onClick={(e) => handleLinkClick(e, '/compete')}
-              className="inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-[#7DD3FC] hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded px-1"
-            >
-              <span>All Compete Programs</span>
-              <ArrowRight size={16} />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {competePrograms.map(renderProgramCard)}
-          </div>
+      {/* ================================================================= */}
+      {/* 3. BRAND STATEMENT — STRIKE LIST (ink)                            */}
+      {/* ================================================================= */}
+      <section data-theme="ink" className="cc-section">
+        <div className="cc-container space-y-10">
+          <StrikeList
+            lines={['Not a league.', 'Not a course.', 'Not an agency.']}
+            statement="The connective layer."
+          />
+          <ConstituentList />
         </div>
       </section>
 
-      {/* ===================================================================== */}
-      {/* 4. DOOR 3 — EARN */}
-      {/* ===================================================================== */}
-      <section id="earn" className="py-12 sm:py-16 border-b border-white/[0.08]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-sm font-mono uppercase tracking-widest text-[#68D391] font-semibold">
-                {DOOR_META.earn.eyebrow}
+      {/* ================================================================= */}
+      {/* 4. SPOTLIGHT — CREATE (cobalt)                                    */}
+      {/* ================================================================= */}
+      <section data-theme="cobalt" className="cc-section">
+        <div className="cc-container">
+          <div className="cc-two-col items-center">
+            <Reveal>
+              <div className="space-y-8">
+                <div className="space-y-2">
+                  <div className="eyebrow-label">Learn · Earn</div>
+                  <h2 className="display-verb">
+                    Create
+                    <SignalDot />
+                  </h2>
+                </div>
+                <PillarGeometricGraphic kind="create" className="text-ink" />
               </div>
-              <h2 className="text-2xl sm:text-4xl font-display font-bold text-white tracking-tight">
-                {DOOR_META.earn.headline}
-              </h2>
-              <p className="text-base text-neutral-300 leading-relaxed">
-                {DOOR_META.earn.description}
-              </p>
-            </div>
-            <a
-              href="/earn"
-              onClick={(e) => handleLinkClick(e, '/earn')}
-              className="inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-[#68D391] hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#68D391] rounded px-1"
-            >
-              <span>Explore Earn &amp; Placement Desk</span>
-              <ArrowRight size={16} />
-            </a>
-          </div>
+            </Reveal>
 
-          <div className="p-6 rounded-xl bg-[#0F1816] border border-[#68D391]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-[#68D391] font-semibold">
-                <ShieldCheck size={16} />
-                <span>Student-First Charter</span>
-              </div>
-              <p className="text-base text-neutral-100 leading-relaxed">
-                Brands pay a clearly disclosed service fee; students and learners pay zero commission.
-              </p>
-            </div>
-            <a
-              href="/trust"
-              onClick={(e) => handleLinkClick(e, '/trust')}
-              className="inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-[#68D391] hover:text-white underline underline-offset-4 shrink-0"
-            >
-              <span>See how Trust protects students</span>
-              <ArrowRight size={15} />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {earnPrograms.map(renderProgramCard)}
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* 5. DOOR 4 — TRUST */}
-      {/* ===================================================================== */}
-      <section id="trust" className="py-12 sm:py-16 border-b border-white/[0.08] bg-[#0B0D12]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-3xl">
-              <div className="text-sm font-mono uppercase tracking-widest text-[#E8C98B] font-semibold">
-                {DOOR_META.trust.eyebrow}
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-display font-bold text-white tracking-tight">
-                The rules are part of the curriculum — NIL reporting, FTC disclosure, and taxes, taught in every program.
-              </h2>
-            </div>
-            <a
-              href="/trust"
-              onClick={(e) => handleLinkClick(e, '/trust')}
-              className="inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-[#E8C98B] hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C98B] rounded px-1"
-            >
-              <span>All Trust Resources</span>
-              <ArrowRight size={16} />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {trustPrograms.map(renderProgramCard)}
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* 6. RESEARCH WIRE PREVIEW (3 LATEST) */}
-      {/* ===================================================================== */}
-      <section id="research-wire" className="py-12 sm:py-16 border-b border-white/[0.08]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-sm font-mono uppercase tracking-widest text-[#C89B3C] font-semibold">
-                Research Wire
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-display font-bold text-white tracking-tight">
-                Latest Guides &amp; Briefings
-              </h2>
-              <p className="text-base text-neutral-300 leading-relaxed">
-                Plain-English walkthroughs on creator career tracks, student &amp; parent NIL taxes, and Student-First brand partnerships.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
-              <a
-                href="/intelligence"
-                onClick={(e) => handleLinkClick(e, '/intelligence')}
-                className="inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-[#E8C98B] hover:text-white transition-colors"
-              >
-                <span>Read All Dispatches</span>
-                <ArrowRight size={16} />
-              </a>
-              <a
-                href="/intelligence/market-wire"
-                onClick={(e) => handleLinkClick(e, '/intelligence/market-wire')}
-                className="inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-neutral-300 hover:text-white transition-colors"
-              >
-                <span>Market Wire</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {latestArticles.map((article) => (
-              <article
-                key={article.id}
-                className="bg-[#10141D] border border-white/10 hover:border-[#C89B3C]/50 rounded-xl p-6 flex flex-col justify-between gap-4 transition-colors"
-              >
+            <Reveal delayMs={180}>
+              <div className="space-y-8">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#E8C98B]">
-                    <span>{article.category}</span>
-                    <span className="text-neutral-400">{article.publishedAtFormatted}</span>
-                  </div>
-                  <h3 className="text-xl font-display font-bold text-white leading-snug">
-                    {article.title}
+                  <span className="cc-tag">Proposed</span>
+                  <h3 className="heading-card">
+                    <a
+                      href="/learn/college-creator-academy"
+                      onClick={(e) => handleLinkClick(e, '/learn/college-creator-academy')}
+                      className="hover:underline underline-offset-4"
+                    >
+                      College Creator Academy
+                    </a>
                   </h3>
-                  <p className="text-base text-neutral-300 leading-relaxed">{article.subtitle}</p>
+                  <p className="body-copy-sm text-ink-muted">
+                    Storytelling, production, and audience-building taught as a portfolio, not a lecture. Students leave with published work across five structured tracks.
+                  </p>
                 </div>
 
-                <a
-                  href={`/intelligence#${article.id}`}
-                  onClick={(e) => handleLinkClick(e, '/intelligence', article.id)}
-                  className="inline-flex items-center justify-between min-h-[44px] px-4 py-2.5 rounded-sm bg-[#161B26] hover:bg-[#1E2636] border border-white/15 text-white text-base font-medium transition-colors"
-                >
-                  <span>Read Article</span>
-                  <ArrowRight size={16} className="text-[#E8C98B]" />
-                </a>
-              </article>
-            ))}
+                <div className="border-t border-line pt-6 space-y-3">
+                  <span className="cc-tag">Proposed</span>
+                  <h3 className="heading-card">
+                    <a
+                      href="/learn/nil-money-101"
+                      onClick={(e) => handleLinkClick(e, '/learn/nil-money-101')}
+                      className="hover:underline underline-offset-4"
+                    >
+                      NIL &amp; student-athlete creator education
+                    </a>
+                  </h3>
+                  <p className="body-copy-sm text-ink-muted">
+                    Education, not brokerage: what a name is worth, how brand deals work, and how to stay inside the rules that apply.
+                  </p>
+                </div>
+
+                <blockquote className="cc-pull-quote">
+                  Creation becomes curriculum, and a portfolio students carry forward.
+                </blockquote>
+
+                <div>
+                  <a
+                    href="/learn/college-creator-academy"
+                    onClick={(e) => handleLinkClick(e, '/learn/college-creator-academy')}
+                    className="cc-btn-primary"
+                  >
+                    <span>Explore Creator Academy</span>
+                    <ArrowRight size={16} />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ===================================================================== */}
-      {/* 7. NEWSLETTER SIGNUP */}
-      {/* ===================================================================== */}
-      <section id="newsletter" className="py-12 sm:py-16">
-        <div className="max-w-[1000px] mx-auto px-4 sm:px-6">
-          <NewsletterSignup variant="card" />
+      {/* ================================================================= */}
+      {/* 5. DOOR 2 — COMPETE (chalk)                                       */}
+      {/* ================================================================= */}
+      <section id="compete" data-theme="chalk" className="cc-section">
+        <div className="cc-container space-y-14">
+          <div className="cc-two-col items-center">
+            <Reveal>
+              <div className="space-y-8">
+                <div className="space-y-2">
+                  <div className="eyebrow-label">{DOOR_META.compete.eyebrow}</div>
+                  <h2 className="display-verb">
+                    Compete
+                    <SignalDot />
+                  </h2>
+                </div>
+                <PillarGeometricGraphic kind="compete" className="text-ink" />
+              </div>
+            </Reveal>
+
+            <Reveal delayMs={180}>
+              <div className="space-y-6">
+                <p className="voice-md text-accent">
+                  Open to every student, not just varsity.
+                </p>
+                <p className="body-copy text-ink-muted">
+                  {DOOR_META.compete.description}
+                </p>
+                <blockquote className="cc-pull-quote">
+                  Competition is one of the strongest engagement engines on any campus.
+                </blockquote>
+                <div>
+                  <a
+                    href="/compete"
+                    onClick={(e) => handleLinkClick(e, '/compete')}
+                    className="cc-btn-secondary"
+                  >
+                    <span>All Compete programs</span>
+                    <ArrowRight size={15} />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Ledger Table of all 5 Compete Programs */}
+          <Reveal delayMs={220}>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b-2 border-line-strong text-[12px] font-bold text-ink-muted">
+                    <th className="py-3 pr-6">Program</th>
+                    <th className="py-3 pr-6">Overview</th>
+                    <th className="py-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {competePrograms.map((program) => (
+                    <tr
+                      key={program.id}
+                      className="border-b border-line align-top hover:bg-surface-raised transition-colors"
+                    >
+                      <td className="py-5 pr-6 font-extrabold text-[18px] leading-snug whitespace-nowrap">
+                        <a
+                          href={program.path}
+                          onClick={(e) => handleLinkClick(e, program.path)}
+                          className="hover:text-accent transition-colors inline-flex items-center gap-2"
+                        >
+                          <span>{program.name}</span>
+                          <ArrowRight size={15} />
+                        </a>
+                      </td>
+                      <td className="py-5 pr-6 text-[16px] text-ink-muted leading-relaxed min-w-[260px]">
+                        {program.oneLine}
+                      </td>
+                      <td className="py-5 text-right font-bold text-[14px] text-accent whitespace-nowrap">
+                        Proposed
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 6. SPOTLIGHT — FLY (ink)                                          */}
+      {/* ================================================================= */}
+      <section data-theme="ink" className="cc-section">
+        <div className="cc-container">
+          <div className="cc-two-col items-center">
+            <Reveal>
+              <div className="space-y-8">
+                <div className="space-y-2">
+                  <div className="eyebrow-label">Compete · Learn</div>
+                  <h2 className="display-verb">
+                    Fly
+                    <SignalDot />
+                  </h2>
+                </div>
+                <PillarGeometricGraphic kind="fly" className="text-ink" />
+              </div>
+            </Reveal>
+
+            <Reveal delayMs={180}>
+              <div className="space-y-6">
+                <span className="cc-tag">Proposed</span>
+                <h3 className="heading-h2">College Drone Racing League</h3>
+                <p className="body-copy text-ink-muted">
+                  One sport that spans engineering, coding, piloting, and broadcast. Teams build the machine, tune the software, fly the course, and film the race.
+                </p>
+                <blockquote className="cc-pull-quote">
+                  Engineering, piloting, and broadcast in one sport most campuses have never seen.
+                </blockquote>
+                <div>
+                  <a
+                    href="/compete/college-drone-racing-league"
+                    onClick={(e) => handleLinkClick(e, '/compete/college-drone-racing-league')}
+                    className="cc-btn-secondary"
+                  >
+                    <span>View CDRL details</span>
+                    <ArrowRight size={15} />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 7. DOOR 3 — EARN (cobalt)                                         */}
+      {/* ================================================================= */}
+      <section id="earn" data-theme="cobalt" className="cc-section">
+        <div className="cc-container space-y-12">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="space-y-4 max-w-3xl">
+                <div className="eyebrow-label">{DOOR_META.earn.eyebrow}</div>
+                <h2 className="display-h1">
+                  <HeadlineText text={DOOR_META.earn.headline} />
+                </h2>
+                <p className="body-copy text-ink-muted">
+                  {DOOR_META.earn.description}
+                </p>
+              </div>
+              <a
+                href="/earn"
+                onClick={(e) => handleLinkClick(e, '/earn')}
+                className="cc-btn-secondary shrink-0 self-start md:self-end"
+              >
+                <span>Explore Earn</span>
+                <ArrowRight size={15} />
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={150}>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 py-2">
+              <blockquote className="cc-pull-quote">
+                Student-First Charter: brands pay a clearly disclosed service fee; students and learners pay zero commission.
+              </blockquote>
+              <a
+                href="/trust"
+                onClick={(e) => handleLinkClick(e, '/trust')}
+                className="cc-link text-[15px] font-semibold shrink-0"
+              >
+                See how Trust protects students →
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={220}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+              {earnPrograms.map(renderHairlineItem)}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 8. DOOR 4 — TRUST (chalk)                                         */}
+      {/* ================================================================= */}
+      <section id="trust" data-theme="chalk" className="cc-section">
+        <div className="cc-container space-y-12">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="space-y-4 max-w-3xl">
+                <div className="eyebrow-label">{DOOR_META.trust.eyebrow}</div>
+                <h2 className="display-h1">
+                  The rules are part of the curriculum
+                  <SignalDot />
+                </h2>
+                <p className="voice-md text-accent">
+                  NIL reporting, FTC disclosure, and taxes, taught in every program.
+                </p>
+              </div>
+              <a
+                href="/trust"
+                onClick={(e) => handleLinkClick(e, '/trust')}
+                className="cc-btn-secondary shrink-0 self-start md:self-end"
+              >
+                <span>All Trust resources</span>
+                <ArrowRight size={15} />
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={150}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+              {trustPrograms.map(renderHairlineItem)}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 9. RESEARCH WIRE PREVIEW (ink)                                    */}
+      {/* ================================================================= */}
+      <section id="research-wire" data-theme="ink" className="cc-section">
+        <div className="cc-container space-y-12">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="space-y-3 max-w-2xl">
+                <div className="eyebrow-label">Research Wire</div>
+                <h2 className="display-h1">
+                  Latest guides &amp; briefings
+                  <SignalDot />
+                </h2>
+                <p className="body-copy text-ink-muted">
+                  Plain-English walkthroughs on creator career tracks, student and parent NIL taxes, and Student-First brand partnerships.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href="/intelligence"
+                  onClick={(e) => handleLinkClick(e, '/intelligence')}
+                  className="cc-btn-secondary"
+                >
+                  <span>Read all dispatches</span>
+                  <ArrowRight size={15} />
+                </a>
+                <a
+                  href="/intelligence/market-wire"
+                  onClick={(e) => handleLinkClick(e, '/intelligence/market-wire')}
+                  className="cc-btn-secondary"
+                >
+                  <span>Live Market Wire</span>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={160}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8">
+              {latestArticles.map((article) => (
+                <article
+                  key={article.id}
+                  className="border-t border-line pt-6 pb-8 flex flex-col justify-between gap-6"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-ink-muted">
+                      <span className="text-accent">{article.category}</span>
+                      <span>{article.publishedAtFormatted}</span>
+                    </div>
+                    <h3 className="heading-card">
+                      <a
+                        href={`/intelligence#${article.id}`}
+                        onClick={(e) => handleLinkClick(e, '/intelligence', article.id)}
+                        className="hover:text-accent transition-colors"
+                      >
+                        {article.title}
+                      </a>
+                    </h3>
+                    <p className="body-copy-sm text-ink-muted">{article.subtitle}</p>
+                  </div>
+
+                  <div>
+                    <a
+                      href={`/intelligence#${article.id}`}
+                      onClick={(e) => handleLinkClick(e, '/intelligence', article.id)}
+                      className="inline-flex items-center gap-2 min-h-[44px] text-[15px] font-bold text-ink hover:text-accent transition-colors"
+                    >
+                      <span>Read article</span>
+                      <ArrowRight size={15} />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 10. INVITATION & NEWSLETTER SIGNUP (chalk)                        */}
+      {/* ================================================================= */}
+      <section id="newsletter" data-theme="chalk" className="cc-section">
+        <div className="cc-container">
+          <div className="cc-two-col items-start">
+            <Reveal>
+              <div className="space-y-5">
+                <div className="eyebrow-label">The invitation</div>
+                <h2 className="display-h1">
+                  Help shape what college becomes
+                  <SignalDot />
+                </h2>
+                <p className="voice-md text-accent max-w-lg">
+                  We&rsquo;re looking for founding partners — institutions, brands, alumni, and students — to co-design the first pilot.
+                </p>
+                <p className="text-[16px] font-bold text-ink pt-2">
+                  www.college.company
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delayMs={160}>
+              <NewsletterSignup variant="card" />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 11. SIGNATURE CLOSING MOMENT (ink)                                */}
+      {/* ================================================================= */}
+      <section data-theme="ink" className="cc-section">
+        <div className="cc-container">
+          <ClosingScatterSignature />
         </div>
       </section>
     </div>

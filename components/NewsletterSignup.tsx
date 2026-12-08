@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, ensureAuthenticated } from '../src/firebase';
+import { HeadlineText } from './brand/BrandPrimitives';
 
 export interface NewsletterSignupProps {
   className?: string;
@@ -168,17 +169,17 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
     <>
       <div
         id="newsletter-signup-form"
-        className={`rounded-xl border border-[#C89B3C]/35 bg-[#10141D] p-6 sm:p-8 space-y-5 shadow-xl ${className}`}
+        className={`border-t-2 border-line-strong pt-8 space-y-6 ${className}`}
       >
-        <div className="space-y-2 border-b border-white/10 pb-4">
-          <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-[#E8C98B] font-semibold">
-            <Mail size={16} className="text-[#C89B3C]" />
+        <div className="space-y-3 border-b border-line pb-6">
+          <div className="inline-flex items-center gap-2 text-[13px] font-bold text-accent">
+            <Mail size={15} aria-hidden="true" />
             <span>Program &amp; Launch Updates</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-display font-bold text-white">
-            Stay Informed on Cohorts, Clubs &amp; Tax Guides
+          <h3 className="heading-h2">
+            <HeadlineText text="Stay Informed on Cohorts, Clubs & Tax Guides" />
           </h3>
-          <p className="text-base text-neutral-300 leading-relaxed">
+          <p className="body-copy-sm text-ink-muted">
             Get notified when College Creator Academy tracks, NIL Money 101 resources, and open campus competitions launch. No spam, no account required.
           </p>
         </div>
@@ -187,15 +188,15 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           <div
             role="status"
             aria-live="polite"
-            className="p-6 rounded-lg bg-[#0D1A16] border border-[#68D391]/45 space-y-3"
+            className="border-l-[3px] border-rule pl-6 py-3 space-y-4"
           >
-            <div className="flex items-center gap-2 text-lg font-bold text-white">
-              <CheckCircle2 size={22} className="text-[#68D391]" />
+            <div className="flex items-center gap-2.5 heading-card">
+              <CheckCircle2 size={22} aria-hidden="true" className="text-accent" />
               <span>You&rsquo;re subscribed</span>
             </div>
-            <p className="text-base text-neutral-200 leading-relaxed">
+            <p className="body-copy-sm text-ink">
               Updates and a confirmation note are directed to{' '}
-              <span className="font-mono text-[#E8C98B]">{confirmedEmail}</span>.
+              <strong className="text-accent">{confirmedEmail}</strong>.
             </p>
             <button
               type="button"
@@ -204,13 +205,13 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                 setEmail('');
                 setEmailError(null);
               }}
-              className="min-h-[44px] px-4 py-2 rounded-sm bg-[#162620] hover:bg-[#1E332B] border border-white/15 text-white text-sm font-medium cursor-pointer"
+              className="cc-btn-secondary"
             >
               Update email or preferences
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {/* Honeypot */}
             <div className="sr-only" aria-hidden="true">
               <label htmlFor="newsletter-hp">Leave empty</label>
@@ -224,9 +225,9 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
-              <div className="md:col-span-8 space-y-1.5">
-                <label htmlFor="newsletter-email-input" className="block text-sm font-medium text-neutral-200">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+              <div className="md:col-span-8 space-y-2">
+                <label htmlFor="newsletter-email-input" className="block text-[14px] font-bold text-ink">
                   Email Address *
                 </label>
                 <input
@@ -244,39 +245,31 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                   aria-invalid={!!emailError}
                   aria-describedby={emailError ? 'newsletter-email-error' : undefined}
                   placeholder="you@school.edu or name@example.com"
-                  className={`w-full min-h-[48px] px-4 py-2.5 rounded-sm bg-[#090B10] text-base text-white placeholder-neutral-500 outline-none ${
-                    emailError
-                      ? 'border border-red-500 focus:border-red-400'
-                      : 'border border-white/15 focus:border-[#C89B3C]'
-                  }`}
+                  className={`cc-input ${emailError ? 'border-brand-tangerine' : ''}`}
                 />
                 {emailError && (
                   <div
                     id="newsletter-email-error"
                     role="alert"
-                    className="flex items-start gap-2 text-sm text-red-300 pt-1"
+                    className="flex items-start gap-2 text-[14px] text-ink border-l-[3px] border-brand-tangerine pl-3 py-1"
                   >
-                    <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-400" />
+                    <AlertCircle size={15} aria-hidden="true" className="shrink-0 mt-0.5 text-dot" />
                     <span>{emailError}</span>
                   </div>
                 )}
               </div>
 
               <div className="md:col-span-4 md:pt-7">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full min-h-[48px] px-5 py-3 bg-[#C89B3C] hover:bg-[#D4AF37] disabled:opacity-60 text-[#090A0C] font-semibold text-base rounded-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
+                <button type="submit" disabled={isSubmitting} className="cc-btn-primary w-full">
                   {isSubmitting ? (
                     <>
-                      <Loader2 size={18} className="animate-spin" />
+                      <Loader2 size={17} className="animate-spin" aria-hidden="true" />
                       <span>Submitting...</span>
                     </>
                   ) : (
                     <>
                       <span>Join Updates</span>
-                      <ArrowRight size={17} />
+                      <ArrowRight size={16} aria-hidden="true" />
                     </>
                   )}
                 </button>
@@ -286,18 +279,19 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             <div>
               <button
                 type="button"
+                aria-expanded={showOptions}
                 onClick={() => setShowOptions(!showOptions)}
-                className="min-h-[44px] text-sm font-mono text-[#E8C98B] hover:text-white underline underline-offset-4 cursor-pointer"
+                className="cc-link min-h-[44px] text-[14px] font-semibold cursor-pointer"
               >
                 {showOptions ? 'Hide optional preferences' : 'Optional: choose topics & role'}
               </button>
             </div>
 
             {showOptions && (
-              <div className="p-4 rounded-lg bg-[#090C12] border border-white/10 space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="p-5 bg-surface-raised border border-line space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="newsletter-name-input" className="block text-sm text-neutral-300 mb-1">
+                    <label htmlFor="newsletter-name-input" className="block text-[14px] font-bold text-ink mb-1.5">
                       Your Name (Optional)
                     </label>
                     <input
@@ -307,18 +301,18 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="First and last name"
-                      className="w-full min-h-[44px] px-3 py-2 rounded-sm bg-[#10141D] border border-white/15 text-base text-white placeholder-neutral-500 outline-none focus:border-[#C89B3C]"
+                      className="cc-input"
                     />
                   </div>
                   <div>
-                    <label htmlFor="newsletter-role-select" className="block text-sm text-neutral-300 mb-1">
+                    <label htmlFor="newsletter-role-select" className="block text-[14px] font-bold text-ink mb-1.5">
                       Who is subscribing? (Optional)
                     </label>
                     <select
                       id="newsletter-role-select"
                       value={roleType}
                       onChange={(e) => setRoleType(e.target.value)}
-                      className="w-full min-h-[44px] px-3 py-2 rounded-sm bg-[#10141D] border border-white/15 text-base text-white outline-none focus:border-[#C89B3C]"
+                      className="cc-input"
                     >
                       <option value="Student">Student</option>
                       <option value="Parent or Guardian">Parent or Guardian</option>
@@ -329,19 +323,19 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
                   </div>
                 </div>
 
-                <fieldset className="space-y-2">
-                  <legend className="text-sm font-medium text-neutral-200">Topics (Optional)</legend>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <fieldset className="space-y-3">
+                  <legend className="text-[14px] font-bold text-ink">Topics (Optional)</legend>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {TOPIC_OPTIONS.map((opt) => (
                       <label
                         key={opt.id}
-                        className="flex items-center gap-2.5 p-2.5 rounded bg-[#10141D] border border-white/10 text-sm text-neutral-200 cursor-pointer"
+                        className="flex items-center gap-3 p-3 bg-surface border border-line text-[14px] text-ink cursor-pointer hover:border-line-strong transition-colors"
                       >
                         <input
                           type="checkbox"
                           checked={selectedTopics.includes(opt.id)}
                           onChange={() => toggleTopic(opt.id)}
-                          className="h-4 w-4 accent-[#C89B3C]"
+                          className="h-4 w-4 accent-[#FF5A2C] shrink-0 rounded-none"
                         />
                         <span>{opt.label}</span>
                       </label>
@@ -356,22 +350,23 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
 
       {showToast && (
         <aside
+          data-theme="ink"
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100vw-2.5rem)] p-4 rounded-xl bg-[#0F1420] border border-[#68D391]/60 text-white shadow-2xl flex items-start gap-3"
+          className="cc-popover fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100vw-2.5rem)] p-4 flex items-start gap-3"
         >
-          <CheckCircle2 size={20} className="text-[#68D391] shrink-0 mt-0.5" />
-          <div className="flex-1 text-sm">
-            <div className="font-bold">Subscribed to College Company updates</div>
-            <div className="text-neutral-300 mt-0.5">{confirmedEmail}</div>
+          <CheckCircle2 size={20} aria-hidden="true" className="text-accent shrink-0 mt-0.5" />
+          <div className="flex-1 text-[14px]">
+            <div className="font-bold text-ink">Subscribed to College Company updates</div>
+            <div className="text-ink-muted mt-0.5 break-all">{confirmedEmail}</div>
           </div>
           <button
             type="button"
             onClick={() => setShowToast(false)}
             aria-label="Dismiss notification"
-            className="p-1 text-neutral-400 hover:text-white cursor-pointer"
+            className="p-1 text-ink-muted hover:text-ink cursor-pointer"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         </aside>
       )}

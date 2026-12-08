@@ -7,13 +7,13 @@ import {
   Trophy,
   DollarSign,
   ShieldCheck,
-  Building2,
   Compass,
   Radio,
 } from 'lucide-react';
 import { PROGRAMS, DOOR_META, DoorKey, ProgramStatus } from '../src/data/programs';
 import { RESEARCH_WIRE_ITEMS } from '../src/rssData';
 import { useModalA11y } from './public/useModalA11y';
+import { ProgramStatusBadge } from './public/SiteBreadcrumbs';
 
 export interface SearchIndexItem {
   id: string;
@@ -92,7 +92,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'page-about',
         title: 'About College Company',
         doorOrSection: 'About & Info',
-        description: 'Founded and led by Kevin Mitchell in Boston, Massachusetts.',
+        description: 'Founded and led by Kevin Mitchell in the Boston area, Massachusetts.',
         path: '/about',
       },
       {
@@ -190,17 +190,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const getSectionIcon = (section: SearchIndexItem['doorOrSection']) => {
     switch (section) {
       case 'Learn':
-        return <BookOpen size={16} className="text-[#C89B3C]" />;
+        return <BookOpen size={16} aria-hidden="true" className="text-accent" />;
       case 'Compete':
-        return <Trophy size={16} className="text-[#38BDF8]" />;
+        return <Trophy size={16} aria-hidden="true" className="text-accent" />;
       case 'Earn':
-        return <DollarSign size={16} className="text-[#68D391]" />;
+        return <DollarSign size={16} aria-hidden="true" className="text-accent" />;
       case 'Trust':
-        return <ShieldCheck size={16} className="text-[#E8C98B]" />;
+        return <ShieldCheck size={16} aria-hidden="true" className="text-accent" />;
       case 'Research Wire':
-        return <Radio size={16} className="text-[#E8C98B]" />;
+        return <Radio size={16} aria-hidden="true" className="text-accent" />;
       default:
-        return <Compass size={16} className="text-neutral-300" />;
+        return <Compass size={16} aria-hidden="true" className="text-ink-muted" />;
     }
   };
 
@@ -208,22 +208,23 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-4 bg-[#090A0C]/80"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Search College Company"
+      aria-label="Search College.Company"
     >
       <div
         ref={dialogRef}
+        data-theme="ink"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleListKeyDown}
-        className="w-full max-w-2xl bg-[#0F1218] border border-white/15 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[84vh]"
+        className="cc-popover w-full max-w-2xl overflow-hidden flex flex-col max-h-[84vh]"
       >
         {/* Search Input Bar */}
-        <div className="p-4 border-b border-white/10 flex items-center gap-3 bg-[#131722]">
-          <Search size={18} className="text-[#C89B3C] shrink-0" />
+        <div className="px-5 py-3.5 border-b border-line flex items-center gap-3 bg-surface-raised">
+          <Search size={18} aria-hidden="true" className="text-accent shrink-0" />
           <label htmlFor="site-search-input" className="sr-only">
             Search programs, courses, leagues, and guides
           </label>
@@ -237,33 +238,34 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               setSelectedIndex(0);
             }}
             placeholder="Search Learn, Compete, Earn, Trust, or pages..."
-            className="w-full min-h-[44px] bg-transparent text-white text-base placeholder-neutral-400 focus:outline-none"
+            className="w-full min-h-[44px] bg-transparent text-ink text-[16px] placeholder:text-ink-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-white/10 rounded text-neutral-300 hover:text-white transition-colors cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-line hover:border-line-strong text-ink-muted hover:text-ink transition-colors cursor-pointer shrink-0"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Category Tabs */}
-        <div className="px-4 py-2 border-b border-white/10 bg-[#0C0E14] flex items-center gap-1.5 overflow-x-auto">
+        <div
+          className="px-5 py-3 border-b border-line bg-surface flex items-center gap-2 overflow-x-auto"
+          role="group"
+          aria-label="Filter results by section"
+        >
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
+              aria-pressed={selectedDoor === cat}
               onClick={() => {
                 setSelectedDoor(cat);
                 setSelectedIndex(0);
               }}
-              className={`min-h-[38px] px-3 py-1 rounded-sm text-xs font-mono whitespace-nowrap transition-colors cursor-pointer ${
-                selectedDoor === cat
-                  ? 'bg-[#C89B3C] text-[#090A0C] font-bold'
-                  : 'text-neutral-300 hover:text-white hover:bg-white/5'
-              }`}
+              className="cc-chip !min-h-[34px] !px-3.5 !text-[13px]"
             >
               {cat}
             </button>
@@ -271,9 +273,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Search Results */}
-        <div ref={listRef} className="overflow-y-auto divide-y divide-white/[0.06] p-2 space-y-1">
+        <div ref={listRef} className="overflow-y-auto divide-y divide-line">
           {filteredItems.length === 0 ? (
-            <div className="py-10 text-center text-neutral-300 text-base">
+            <div className="py-12 px-5 text-center text-ink-muted text-[16px]">
               No programs or pages matched &ldquo;{query}&rdquo;.
             </div>
           ) : (
@@ -288,34 +290,36 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     selectResult(item);
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`p-3 rounded-lg flex items-center justify-between gap-3 transition-colors ${
-                    isSelected
-                      ? 'bg-white/[0.08] border border-white/15'
-                      : 'hover:bg-white/[0.04] border border-transparent'
+                  className={`px-5 py-4 flex items-center justify-between gap-4 transition-colors ${
+                    isSelected ? 'bg-surface-raised' : 'hover:bg-surface-raised/60'
                   }`}
                 >
-                  <div className="flex items-start gap-3 min-w-0">
-                    <div className="p-2 rounded bg-[#161B26] border border-white/10 shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="p-2 border border-line bg-surface shrink-0 mt-0.5">
                       {getSectionIcon(item.doorOrSection)}
                     </div>
-                    <div className="min-w-0 space-y-0.5">
+                    <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display font-bold text-white text-base">
+                        <span className="font-bold text-ink text-[16px] leading-snug">
                           {item.title}
                         </span>
-                        <span className="text-xs font-mono px-2 py-0.5 rounded bg-white/10 text-[#E8C98B]">
+                        <span className="text-[12px] font-bold text-accent">
                           {item.doorOrSection}
                         </span>
-                        {item.status && (
-                          <span className="text-xs font-mono px-2 py-0.5 rounded bg-white/5 text-neutral-300 border border-white/10">
-                            {item.status}
-                          </span>
-                        )}
+                        {item.status && <ProgramStatusBadge status={item.status} />}
                       </div>
-                      <p className="text-sm text-neutral-300 line-clamp-2">{item.description}</p>
+                      <p className="text-[14px] text-ink-muted line-clamp-2 leading-relaxed">
+                        {item.description}
+                      </p>
                     </div>
                   </div>
-                  <ArrowRight size={16} className="text-[#E8C98B] shrink-0" />
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className={`shrink-0 transition-transform ${
+                      isSelected ? 'text-accent translate-x-0.5' : 'text-ink-muted'
+                    }`}
+                  />
                 </a>
               );
             })
@@ -323,7 +327,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer Hints */}
-        <div className="px-4 py-2.5 bg-[#0A0D12] border-t border-white/10 flex items-center justify-between text-xs font-mono text-neutral-400">
+        <div className="px-5 py-3 bg-surface-raised border-t border-line flex items-center justify-between text-[12px] text-ink-muted tabular-nums">
           <span>Use ↑↓ and Enter to navigate · Esc to close</span>
           <span>{filteredItems.length} pages &amp; programs</span>
         </div>
