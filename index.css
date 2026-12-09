@@ -130,6 +130,13 @@
   img {
     border-radius: 0;
   }
+
+  section[id],
+  [id^="wire-"],
+  #brand-inquiry-form,
+  #newsletter-signup-form {
+    scroll-margin-top: 84px;
+  }
 }
 
 /* Scrollbar (minimal, ink ground) */

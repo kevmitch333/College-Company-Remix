@@ -353,18 +353,33 @@ export const BlogEditorialSection: React.FC<{
                       <span className="font-bold text-accent">{art.category}</span>
                       <span className="text-ink-muted">{art.publishedAtFormatted}</span>
                     </div>
-                    <h3 className="heading-card">
-                      <a
-                        href={`/intelligence#${art.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          openArticle(art.id);
-                        }}
-                        className="hover:text-accent transition-colors"
-                      >
-                        {art.title}
-                      </a>
-                    </h3>
+                    {featuredArticle ? (
+                      <h3 className="heading-card">
+                        <a
+                          href={`/intelligence#${art.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            openArticle(art.id);
+                          }}
+                          className="hover:text-accent transition-colors"
+                        >
+                          {art.title}
+                        </a>
+                      </h3>
+                    ) : (
+                      <h2 className="heading-card">
+                        <a
+                          href={`/intelligence#${art.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            openArticle(art.id);
+                          }}
+                          className="hover:text-accent transition-colors"
+                        >
+                          {art.title}
+                        </a>
+                      </h2>
+                    )}
                     <p className="body-copy-sm text-ink-muted">{art.subtitle}</p>
                   </div>
 

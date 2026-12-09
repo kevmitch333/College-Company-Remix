@@ -477,7 +477,8 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
       {/* 6. Brand Inquiry POST Form on /earn/nil-brand-match */}
       {isBrandMatch && (
         <section id="brand-inquiry-form" data-theme={brandFormTheme} className="cc-section">
-          <div className="cc-container max-w-4xl space-y-8">
+          <div className="cc-container">
+            <div className="max-w-4xl space-y-8">
             <header className="space-y-4">
               <div className="eyebrow-label">Placement Desk · Brand Campaign Inquiry</div>
               <h2 className="heading-h2">
@@ -640,6 +641,7 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
                 </form>
               )}
             </div>
+          </div>
           </div>
         </section>
       )}

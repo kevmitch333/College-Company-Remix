@@ -167,20 +167,47 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, [isMobileNavOpen]);
 
+  // Smoothly scroll to anchored hash targets after route render settles
+  useEffect(() => {
+    if (typeof window === 'undefined' || !currentHash) return;
+    if (currentPath === '/intelligence' && !document.getElementById(currentHash)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(currentHash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [currentPath, currentHash]);
+
   const navigateToPath = useCallback((path: string, hash?: string) => {
-    const cleanPath = normalizePath(path);
-    const fullUrl = hash ? `${cleanPath}#${hash}` : cleanPath;
+    const [rawPath, embeddedHash] = path.split('#');
+    const cleanPath = normalizePath(rawPath || '/');
+    const cleanHash = (hash !== undefined ? hash : embeddedHash || '').replace(/^#/, '');
+    const fullUrl = cleanHash ? `${cleanPath}#${cleanHash}` : cleanPath;
 
     if (typeof window !== 'undefined') {
       const currentFull = `${normalizePath(window.location.pathname)}${window.location.hash}`;
       if (currentFull !== fullUrl) {
         window.history.pushState({}, '', fullUrl);
+      } else if (cleanHash) {
+        const existingTarget = document.getElementById(cleanHash);
+        if (existingTarget) {
+          existingTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!cleanHash) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     setCurrentPath(cleanPath);
-    setCurrentHash(hash || '');
+    setCurrentHash(cleanHash);
     setIsMobileNavOpen(false);
   }, []);
 
@@ -215,41 +242,45 @@ export const App: React.FC = () => {
       return (
         <>
           <section data-theme="ink" className="cc-section-compact">
-            <div className="cc-container max-w-[820px] space-y-5">
-              <div className="eyebrow-label">404 · Not found</div>
-              <h1 className="display-h1">
-                <HeadlineText text="Page not found." />
-              </h1>
-              <p className="voice-md text-ink-muted">
-                The address you entered isn&rsquo;t on this campus.
-              </p>
+            <div className="cc-container">
+              <div className="max-w-[820px] space-y-5">
+                <div className="eyebrow-label">404 · Not found</div>
+                <h1 className="display-h1">
+                  <HeadlineText text="Page not found." />
+                </h1>
+                <p className="voice-md text-ink-muted">
+                  The address you entered isn&rsquo;t on this campus.
+                </p>
+              </div>
             </div>
           </section>
           <section data-theme="chalk" className="cc-section-compact">
-            <div className="cc-container max-w-[820px] space-y-6">
-              <p className="body-copy text-ink">
-                We couldn&rsquo;t find a page at{' '}
-                <code className="px-1.5 py-0.5 bg-surface-raised border border-line font-semibold">
-                  {currentPath}
-                </code>
-                . Explore any of our four doors or return to the homepage.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="/"
-                  onClick={(e) => handleLinkClick(e, '/')}
-                  className="cc-btn-primary"
-                >
-                  <span>Back to home</span>
-                  <ArrowRight size={16} />
-                </a>
-                <a
-                  href="/learn"
-                  onClick={(e) => handleLinkClick(e, '/learn')}
-                  className="cc-btn-secondary"
-                >
-                  <span>Explore Learn</span>
-                </a>
+            <div className="cc-container">
+              <div className="max-w-[820px] space-y-6">
+                <p className="body-copy text-ink">
+                  We couldn&rsquo;t find a page at{' '}
+                  <code className="px-1.5 py-0.5 bg-surface-raised border border-line font-semibold">
+                    {currentPath}
+                  </code>
+                  . Explore any of our four doors or return to the homepage.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="/"
+                    onClick={(e) => handleLinkClick(e, '/')}
+                    className="cc-btn-primary"
+                  >
+                    <span>Back to home</span>
+                    <ArrowRight size={16} />
+                  </a>
+                  <a
+                    href="/learn"
+                    onClick={(e) => handleLinkClick(e, '/learn')}
+                    className="cc-btn-secondary"
+                  >
+                    <span>Explore Learn</span>
+                  </a>
+                </div>
               </div>
             </div>
           </section>
@@ -385,7 +416,7 @@ export const App: React.FC = () => {
                 {subTab === 'market_wire' && <MarketIntelligenceFeed />}
                 {subTab === 'newsletter' && (
                   <div className="max-w-3xl">
-                    <NewsletterSignup variant="card" />
+                    <NewsletterSignup variant="card" headingLevel="h2" />
                   </div>
                 )}
               </div>
@@ -398,36 +429,40 @@ export const App: React.FC = () => {
         return (
           <>
             <section data-theme="ink" className="cc-section-compact">
-              <div className="cc-container max-w-[780px] space-y-5">
-                <SiteBreadcrumbs items={[{ label: 'Member Sign In' }]} onNavigate={navigateToPath} />
-                <div className="eyebrow-label">Partner &amp; coordinator workspace</div>
-                <h1 className="display-h1">
-                  <HeadlineText text="Member sign in." />
-                </h1>
+              <div className="cc-container">
+                <div className="max-w-[780px] space-y-5">
+                  <SiteBreadcrumbs items={[{ label: 'Member Sign In' }]} onNavigate={navigateToPath} />
+                  <div className="eyebrow-label">Partner &amp; coordinator workspace</div>
+                  <h1 className="display-h1">
+                    <HeadlineText text="Member sign in." />
+                  </h1>
+                </div>
               </div>
             </section>
             <section data-theme="chalk" className="cc-section-compact">
-              <div className="cc-container max-w-[780px] space-y-6">
-                <p className="body-copy text-ink">
-                  All public guides, courses, programs, and contact forms on College Company are open without an account. Sign in here only if you have an authorized partner or coordinator workspace credential.
-                </p>
+              <div className="cc-container">
+                <div className="max-w-[780px] space-y-6">
+                  <p className="body-copy text-ink">
+                    All public guides, courses, programs, and contact forms on College Company are open without an account. Sign in here only if you have an authorized partner or coordinator workspace credential.
+                  </p>
 
-                <div className="pt-2 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setIsLoginModalOpen(true)}
-                    className="cc-btn-primary"
-                  >
-                    <span>Open sign-in dialog</span>
-                    <ArrowRight size={16} />
-                  </button>
-                  <a
-                    href="/"
-                    onClick={(e) => handleLinkClick(e, '/')}
-                    className="cc-btn-secondary"
-                  >
-                    Return to public site
-                  </a>
+                  <div className="pt-2 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setIsLoginModalOpen(true)}
+                      className="cc-btn-primary"
+                    >
+                      <span>Open sign-in dialog</span>
+                      <ArrowRight size={16} />
+                    </button>
+                    <a
+                      href="/"
+                      onClick={(e) => handleLinkClick(e, '/')}
+                      className="cc-btn-secondary"
+                    >
+                      Return to public site
+                    </a>
+                  </div>
                 </div>
               </div>
             </section>
@@ -459,10 +494,8 @@ export const App: React.FC = () => {
         data-theme={headerTheme}
         className="sticky top-[3px] z-40 border-b border-line transition-colors duration-200 ease-brand"
       >
-        <div
-          className="cc-container h-[68px] flex items-center justify-between gap-4"
-          style={{ paddingInline: 'clamp(20px, 6vw, 96px)' }}
-        >
+        <div style={{ paddingInline: 'clamp(20px, 6vw, 96px)' }}>
+          <div className="cc-container h-[68px] flex items-center justify-between gap-4">
           {/* Lockup top-left with dot-diameter clear space */}
           <a
             href="/"
@@ -474,7 +507,7 @@ export const App: React.FC = () => {
           </a>
 
           {/* Desktop Navigation — Inter 600 14px */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5 xl:gap-7">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-3.5 xl:gap-7">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 currentPath === item.path ||
@@ -520,6 +553,7 @@ export const App: React.FC = () => {
               {isMobileNavOpen ? <X size={19} /> : <Menu size={19} />}
             </button>
           </div>
+        </div>
         </div>
 
         {/* Mobile Navigation Drawer — exact same items and order as desktop */}

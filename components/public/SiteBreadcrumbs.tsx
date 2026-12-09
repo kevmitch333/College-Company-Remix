@@ -18,13 +18,13 @@ export const SiteBreadcrumbs: React.FC<{
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="text-[14px] font-medium text-ink-muted mb-6">
+    <nav aria-label="Breadcrumb" className="text-[14px] font-medium text-ink-muted">
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="inline-flex items-center min-h-[40px] px-1 text-ink-muted hover:text-ink underline-offset-4 hover:underline transition-colors"
+            className="inline-flex items-center min-h-[40px] pr-1 text-ink-muted hover:text-ink underline-offset-4 hover:underline transition-colors"
           >
             Home
           </a>

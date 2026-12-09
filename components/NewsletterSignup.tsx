@@ -14,6 +14,7 @@ import { HeadlineText } from './brand/BrandPrimitives';
 export interface NewsletterSignupProps {
   className?: string;
   variant?: 'banner' | 'card' | 'embedded';
+  headingLevel?: 'h2' | 'h3';
   onSubscribed?: (email: string) => void;
 }
 
@@ -43,8 +44,10 @@ export function validateEmailFormat(input: string): { isValid: boolean; error?: 
 
 export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   className = '',
+  headingLevel = 'h3',
   onSubscribed,
 }) => {
+  const HeadingTag = headingLevel;
   const [email, setEmail] = useState('');
   const [confirmedEmail, setConfirmedEmail] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -176,9 +179,9 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             <Mail size={15} aria-hidden="true" />
             <span>Program &amp; Launch Updates</span>
           </div>
-          <h3 className="heading-h2">
+          <HeadingTag className="heading-h2">
             <HeadlineText text="Stay Informed on Cohorts, Clubs & Tax Guides" />
-          </h3>
+          </HeadingTag>
           <p className="body-copy-sm text-ink-muted">
             Get notified when College Creator Academy tracks, NIL Money 101 resources, and open campus competitions launch. No spam, no account required.
           </p>

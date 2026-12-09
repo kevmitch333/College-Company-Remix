@@ -474,30 +474,33 @@ export const InvestorRelationsPage: React.FC<InstitutionsProps> = ({ onNavigate 
     <div>
       {/* Header Band (ink) */}
       <section data-theme="ink" className="cc-section-compact border-b border-line">
-        <div className="cc-container max-w-4xl space-y-8">
-          <SiteBreadcrumbs
-            items={[
-              { label: 'For Institutions & Partners', href: '/institutions' },
-              { label: 'Investor Relations' },
-            ]}
-            onNavigate={onNavigate}
-          />
+        <div className="cc-container">
+          <div className="max-w-4xl space-y-8">
+            <SiteBreadcrumbs
+              items={[
+                { label: 'For Institutions & Partners', href: '/institutions' },
+                { label: 'Investor Relations' },
+              ]}
+              onNavigate={onNavigate}
+            />
 
-          <header className="space-y-4">
-            <div className="eyebrow-label">Investor Relations</div>
-            <h1 className="display-h1">
-              <HeadlineText text="Request Information" />
-            </h1>
-            <p className="body-copy text-ink-muted">
-              College Company maintains a portfolio of college-focused properties and domains in development. Use the form below to request an overview conversation with founder Kevin Mitchell. Submitting this form is an informational inquiry only and does not constitute an offer to sell or a solicitation of an offer to buy any securities.
-            </p>
-          </header>
+            <header className="space-y-4">
+              <div className="eyebrow-label">Investor Relations</div>
+              <h1 className="display-h1">
+                <HeadlineText text="Request Information" />
+              </h1>
+              <p className="body-copy text-ink-muted">
+                College Company maintains a portfolio of college-focused properties and domains in development. Use the form below to request an overview conversation with founder Kevin Mitchell. Submitting this form is an informational inquiry only and does not constitute an offer to sell or a solicitation of an offer to buy any securities.
+              </p>
+            </header>
+          </div>
         </div>
       </section>
 
       {/* Form Band (chalk, directly above ink footer) */}
       <section data-theme="chalk" className="cc-section">
-        <div className="cc-container max-w-4xl space-y-10">
+        <div className="cc-container">
+          <div className="max-w-4xl space-y-10">
           <div className="border-t-2 border-line-strong pt-8">
             {submitted ? (
               <div
@@ -667,6 +670,7 @@ export const InvestorRelationsPage: React.FC<InstitutionsProps> = ({ onNavigate 
               .
             </span>
           </div>
+        </div>
         </div>
       </section>
     </div>

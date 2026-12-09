@@ -624,7 +624,7 @@ export const MarketIntelligenceFeed: React.FC = () => {
         )}
       </div>
 
-      <NewsletterSignup variant="card" />
+      <NewsletterSignup variant="card" headingLevel="h2" />
 
       <RssSubscriptionModal
         isOpen={isRssModalOpen}

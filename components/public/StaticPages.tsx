@@ -414,22 +414,24 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
 export const PrivacyPage: React.FC<StaticPageProps> = ({ onNavigate }) => (
   <div>
     <section data-theme="ink" className="cc-section-compact border-b border-line">
-      <div className="cc-container max-w-4xl space-y-6">
-        <SiteBreadcrumbs items={[{ label: 'Privacy Policy' }]} onNavigate={onNavigate} />
-        <div className="space-y-3">
-          <div className="eyebrow-label">Legal · Privacy</div>
-          <h1 className="display-h1">
-            <HeadlineText text="Privacy Policy" />
-          </h1>
-          <p className="small-copy">
-            Last updated: October 2026 · College Company (Boston, Massachusetts)
-          </p>
+      <div className="cc-container">
+        <div className="max-w-4xl space-y-6">
+          <SiteBreadcrumbs items={[{ label: 'Privacy Policy' }]} onNavigate={onNavigate} />
+          <div className="space-y-3">
+            <div className="eyebrow-label">Legal · Privacy</div>
+            <h1 className="display-h1">
+              <HeadlineText text="Privacy Policy" />
+            </h1>
+            <p className="small-copy">
+              Last updated: October 2026 · College Company (Boston, Massachusetts)
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
     <section data-theme="chalk" className="cc-section">
-      <div className="cc-container max-w-4xl">
+      <div className="cc-container">
         <div className="max-w-[62ch] divide-y divide-line border-t-2 border-line-strong">
           <div className="py-7 space-y-3">
             <h2 className="heading-card">1. Information You Choose to Share</h2>
@@ -464,53 +466,57 @@ export const PrivacyPage: React.FC<StaticPageProps> = ({ onNavigate }) => (
 export const TermsPage: React.FC<StaticPageProps> = ({ onNavigate }) => (
   <div>
     <section data-theme="ink" className="cc-section-compact border-b border-line">
-      <div className="cc-container max-w-4xl space-y-6">
-        <SiteBreadcrumbs items={[{ label: 'Terms of Use' }]} onNavigate={onNavigate} />
-        <div className="space-y-3">
-          <div className="eyebrow-label">Legal · Terms</div>
-          <h1 className="display-h1">
-            <HeadlineText text="Terms of Use" />
-          </h1>
-          <p className="small-copy">
-            Last updated: October 2026 · College Company (Boston, Massachusetts)
-          </p>
+      <div className="cc-container">
+        <div className="max-w-4xl space-y-6">
+          <SiteBreadcrumbs items={[{ label: 'Terms of Use' }]} onNavigate={onNavigate} />
+          <div className="space-y-3">
+            <div className="eyebrow-label">Legal · Terms</div>
+            <h1 className="display-h1">
+              <HeadlineText text="Terms of Use" />
+            </h1>
+            <p className="small-copy">
+              Last updated: October 2026 · College Company (Boston, Massachusetts)
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
     <section data-theme="chalk" className="cc-section">
-      <div className="cc-container max-w-4xl space-y-10">
-        <div className="border-l-[3px] border-rule pl-5 py-2 flex items-start gap-3 max-w-[62ch]">
-          <ShieldCheck size={20} aria-hidden="true" className="text-accent shrink-0 mt-0.5" />
-          <p className="body-copy-sm text-ink">
-            <strong>Development preview:</strong> Development preview — programs, data, and commercial terms are illustrative and subject to verification.
-          </p>
-        </div>
-
-        <div className="max-w-[62ch] divide-y divide-line border-t-2 border-line-strong">
-          <div className="py-7 space-y-3">
-            <h2 className="heading-card">1. Educational Content — Not Legal, Tax, or Financial Advice</h2>
+      <div className="cc-container">
+        <div className="max-w-4xl space-y-10">
+          <div className="border-l-[3px] border-rule pl-5 py-2 flex items-start gap-3 max-w-[62ch]">
+            <ShieldCheck size={20} aria-hidden="true" className="text-accent shrink-0 mt-0.5" />
             <p className="body-copy-sm text-ink">
-              Materials on NIL Money 101, NIL Compliance Pro, PlayerNIL.org, and the Research Wire are provided strictly for educational and informational purposes. They do not constitute personalized tax, legal, immigration, or financial aid advice. Always verify individual obligations with a qualified CPA, licensed attorney, your campus compliance or financial aid office, or a designated school official (DSO).
+              <strong>Development preview:</strong> Development preview — programs, data, and commercial terms are illustrative and subject to verification.
             </p>
           </div>
 
-          <div className="py-7 space-y-3">
-            <h2 className="heading-card">2. No Securities Offering</h2>
-            <p className="body-copy-sm text-ink">
-              Nothing on college.company, including the Investor Relations information-request form, constitutes an offer to sell or a solicitation of an offer to buy any securities in any jurisdiction.
-            </p>
-          </div>
+          <div className="max-w-[62ch] divide-y divide-line border-t-2 border-line-strong">
+            <div className="py-7 space-y-3">
+              <h2 className="heading-card">1. Educational Content — Not Legal, Tax, or Financial Advice</h2>
+              <p className="body-copy-sm text-ink">
+                Materials on NIL Money 101, NIL Compliance Pro, PlayerNIL.org, and the Research Wire are provided strictly for educational and informational purposes. They do not constitute personalized tax, legal, immigration, or financial aid advice. Always verify individual obligations with a qualified CPA, licensed attorney, your campus compliance or financial aid office, or a designated school official (DSO).
+              </p>
+            </div>
 
-          <div className="py-7 space-y-3">
-            <h2 className="heading-card">3. Contact</h2>
-            <p className="body-copy-sm text-ink">
-              Questions about these terms may be sent to Kevin Mitchell at{' '}
-              <a href="mailto:info@college.company" className="cc-link font-semibold">
-                info@college.company
-              </a>
-              .
-            </p>
+            <div className="py-7 space-y-3">
+              <h2 className="heading-card">2. No Securities Offering</h2>
+              <p className="body-copy-sm text-ink">
+                Nothing on college.company, including the Investor Relations information-request form, constitutes an offer to sell or a solicitation of an offer to buy any securities in any jurisdiction.
+              </p>
+            </div>
+
+            <div className="py-7 space-y-3">
+              <h2 className="heading-card">3. Contact</h2>
+              <p className="body-copy-sm text-ink">
+                Questions about these terms may be sent to Kevin Mitchell at{' '}
+                <a href="mailto:info@college.company" className="cc-link font-semibold">
+                  info@college.company
+                </a>
+                .
+              </p>
+            </div>
           </div>
         </div>
       </div>
