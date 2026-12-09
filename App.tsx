@@ -411,7 +411,10 @@ export const App: React.FC = () => {
             <section data-theme="chalk" className="cc-section-compact">
               <div className="cc-container">
                 {subTab === 'editorial' && (
-                  <BlogEditorialSection initialArticleId={currentHash || undefined} />
+                  <BlogEditorialSection
+                    initialArticleId={currentHash || undefined}
+                    onNavigate={navigateToPath}
+                  />
                 )}
                 {subTab === 'market_wire' && <MarketIntelligenceFeed />}
                 {subTab === 'newsletter' && (

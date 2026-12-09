@@ -3,7 +3,7 @@ import executiveGovernanceImg from '../assets/images/executive_boardroom_1790396
 import collegeRacingImg from '../assets/images/college_racing_league_1796234228740.jpg';
 import collegeGtaClubImg from '../assets/images/college_gta_club_1796234229405.jpg';
 import nilMoneyWorkshopImg from '../assets/images/nil_money_workshop_1796234230360.jpg';
-import playerNilFamilyImg from '../assets/images/player_nil_family_1796234233158.jpg';
+import playerNilFamilyImg from '../assets/images/player_nil_family_1796784555595.jpg';
 
 const LEARN_ACADEMY_IMG = '/assets/aistudio/learn-academy_42ead1ef.jpg';
 const CREATOR_ON_FIELD_IMG = '/assets/aistudio/creator-on-field_23c68e56.jpg';
@@ -577,7 +577,7 @@ export const PROGRAMS: ProgramItem[] = [
     oneLine:
       'Student and family protection education covering contract red flags, fair rights, and tax literacy without legal jargon.',
     image: playerNilFamilyImg,
-    imageAlt: 'College student-athlete and parents reading a plain-language agreement guide and checklist together on campus',
+    imageAlt: 'African American college student-athlete and parents reviewing a plain-language agreement guide and checklist together on campus',
     whatIsIt:
       'PlayerNIL.org is our student- and family-facing protection initiative in development, focused on plain-language education. It helps young athletes and creators read agreements carefully, avoid predatory exclusivity traps, and ask the right questions before signing.',
     whoIsItFor:

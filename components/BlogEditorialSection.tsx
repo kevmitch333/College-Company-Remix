@@ -14,29 +14,54 @@ import { RESEARCH_WIRE_ITEMS, ResearchDispatchItem } from '../src/rssData';
 import { MarkdownContent } from '../src/utils/markdown';
 import { RssSubscriptionModal } from './RssSubscriptionModal';
 import { HeadlineText } from './brand/BrandPrimitives';
-import creatorStudioImg from '../src/assets/images/creator_studio_1791594557100.jpg';
-import nilClearinghouseImg from '../src/assets/images/nil_clearinghouse_1791594540477.jpg';
 import nilMoneyWorkshopImg from '../src/assets/images/nil_money_workshop_1796234230360.jpg';
 
+const DEFAULT_ARTICLE_IMG = '/assets/aistudio/hero_97af4581.jpg';
+
 const ARTICLE_IMAGES: Record<string, { src: string; alt: string }> = {
+  'art-09-college-is-more-than-a-campus': {
+    src: '/assets/aistudio/hero_97af4581.jpg',
+    alt: 'College students creating media, competing on teams, and collaborating across an open campus environment',
+  },
+  'art-08-2026-tax-gap-1099-nec-and-nil-go': {
+    src: '/assets/aistudio/nil-athlete-football_1a7f3fda.jpg',
+    alt: 'College football player seated in a stadium tunnel at night beside a camera on a tripod',
+  },
+  'art-07-beyond-varsity-open-campus-competition': {
+    src: '/assets/aistudio/esports-team_1057aa01.jpg',
+    alt: 'College esports teammates in black-and-orange jerseys wearing headsets and competing at arena monitors',
+  },
+  'art-06-fpv-drone-racing-campus-to-career': {
+    src: '/assets/aistudio/drone-racing_1c8926f6.jpg',
+    alt: 'College FPV drone pilots wearing goggles with handheld controllers racing quadcopters through lit orange indoor gates',
+  },
+  'art-05-parent-guide-contract-red-flags': {
+    src: '/assets/aistudio/parents-guardians_a0730d45.jpg',
+    alt: 'Parent and college student reviewing guides and agreements together on a laptop at a kitchen table',
+  },
+  'art-04-anatomy-of-a-campus-pilot': {
+    src: '/assets/aistudio/creator-on-field_23c68e56.jpg',
+    alt: 'Student videographer filming a night college football game from the sideline with a camera on a gimbal',
+  },
   'art-01-creator-workforce-curriculum': {
-    src: creatorStudioImg,
-    alt: 'College students collaborating in a media and digital creator production workshop',
+    src: '/assets/aistudio/learn-academy_42ead1ef.jpg',
+    alt: 'College student creator filming a video lesson at a dorm desk with a camera, ring light, notebook planner, and laptop',
   },
   'art-02-nil-money-and-family-taxes': {
     src: nilMoneyWorkshopImg,
     alt: 'College student-athlete, parent, and advisor reviewing tax planning checklists',
   },
   'art-03-student-first-charter-brand-match': {
-    src: nilClearinghouseImg,
-    alt: 'Student creators and brand partners planning transparent campaign deliverables',
+    src: '/assets/aistudio/earn-nil-signing_fcc4ec4f.jpg',
+    alt: 'College student-athlete signing a partnership agreement at a desk while a student camera and audio crew films behind him',
   },
 };
 
 export const BlogEditorialSection: React.FC<{
   initialArticleId?: string;
   onSelectArticleId?: (id: string | null) => void;
-}> = ({ initialArticleId, onSelectArticleId }) => {
+  onNavigate?: (path: string) => void;
+}> = ({ initialArticleId, onSelectArticleId, onNavigate }) => {
   const articles: ResearchDispatchItem[] = useMemo(
     () => RESEARCH_WIRE_ITEMS.filter((item) => item.kind === 'article'),
     []
@@ -220,7 +245,72 @@ export const BlogEditorialSection: React.FC<{
           )}
 
           {/* Clean HTML Markdown Render */}
-          <MarkdownContent content={selectedArticle.content} className="pt-2" />
+          <MarkdownContent
+            content={selectedArticle.content}
+            className="pt-2"
+            onNavigate={(path) => {
+              if (path.startsWith('/intelligence#')) {
+                const targetId = path.slice('/intelligence#'.length);
+                if (articles.some((a) => a.id === targetId)) {
+                  openArticle(targetId);
+                  return;
+                }
+              }
+              onNavigate?.(path);
+            }}
+          />
+
+          {/* Continue Reading — 2 next/related dispatches */}
+          {(() => {
+            const currentIdx = articles.findIndex((a) => a.id === selectedArticle.id);
+            const otherArticles = articles.filter((a) => a.id !== selectedArticle.id);
+            const nextPair = [
+              otherArticles[currentIdx % otherArticles.length],
+              otherArticles[(currentIdx + 1) % otherArticles.length],
+            ].filter(Boolean);
+            if (nextPair.length === 0) return null;
+            return (
+              <div className="pt-10 mt-10 border-t-2 border-line-strong space-y-6">
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="heading-card">Continue Reading</h3>
+                  <button
+                    type="button"
+                    onClick={closeArticle}
+                    className="cc-link text-[14px] font-semibold"
+                  >
+                    View all {articles.length} articles
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  {nextPair.map((rel) => (
+                    <a
+                      key={rel.id}
+                      href={`/intelligence#${rel.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        openArticle(rel.id);
+                      }}
+                      className="border-t border-line pt-4 flex flex-col justify-between gap-3 group"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2 text-[12px]">
+                          <span className="font-bold text-accent">{rel.category}</span>
+                          <span className="text-ink-muted">{rel.publishedAtFormatted}</span>
+                        </div>
+                        <div className="text-[18px] font-extrabold leading-snug text-ink group-hover:text-accent transition-colors">
+                          {rel.title}
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-[14px] font-bold text-ink group-hover:text-accent transition-colors">
+                        <span>Read article</span>
+                        <ArrowRight size={14} aria-hidden="true" className="text-accent" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </article>
       ) : (
         <div className="space-y-12">
@@ -275,7 +365,7 @@ export const BlogEditorialSection: React.FC<{
             <article className="border-t-2 border-line-strong pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               <div className="lg:col-span-5 aspect-[16/10] bg-surface-raised border border-line overflow-hidden">
                 <img
-                  src={ARTICLE_IMAGES[featuredArticle.id]?.src || creatorStudioImg}
+                  src={ARTICLE_IMAGES[featuredArticle.id]?.src || DEFAULT_ARTICLE_IMG}
                   alt={ARTICLE_IMAGES[featuredArticle.id]?.alt || featuredArticle.title}
                   width={640}
                   height={400}
@@ -340,7 +430,7 @@ export const BlogEditorialSection: React.FC<{
                   <div className="space-y-4">
                     <div className="aspect-[16/9] bg-surface-raised border border-line overflow-hidden">
                       <img
-                        src={ARTICLE_IMAGES[art.id]?.src || nilClearinghouseImg}
+                        src={ARTICLE_IMAGES[art.id]?.src || DEFAULT_ARTICLE_IMG}
                         alt={ARTICLE_IMAGES[art.id]?.alt || art.title}
                         loading="lazy"
                         width={640}

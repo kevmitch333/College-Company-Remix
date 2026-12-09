@@ -131,8 +131,8 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
             onNavigate={onNavigate}
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-center">
+            <div className="lg:col-span-7 min-w-0 space-y-5">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="eyebrow-label">
                   {program.doorLabel}
@@ -142,7 +142,13 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
                 <ProgramStatusBadge status={program.status} />
               </div>
 
-              <h1 className="display-h1">
+              <h1
+                className={`display-h1 break-words ${
+                  program.name.split(/\s+/).some((word) => word.length >= 14)
+                    ? '!text-[clamp(24px,3.3vw,52px)] !leading-[1.04]'
+                    : '!text-[clamp(34px,4.4vw,68px)]'
+                }`}
+              >
                 <HeadlineText text={program.name} />
               </h1>
 
@@ -186,7 +192,7 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
               {program.outboundNote && <p className="small-copy">{program.outboundNote}</p>}
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <div className="border border-line aspect-[16/10] bg-surface-raised overflow-hidden">
                 <img
                   src={program.image}
