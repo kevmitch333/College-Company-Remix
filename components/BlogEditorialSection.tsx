@@ -80,24 +80,25 @@ export const BlogEditorialSection: React.FC<{
   const [copiedLink, setCopiedLink] = useState(false);
   const [isRssModalOpen, setIsRssModalOpen] = useState(false);
 
-  // Sync with URL hash if updated externally
+  // Sync with URL hash if updated externally via browser navigation
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash.replace(/^#/, '');
       if (hash && articles.some((a) => a.id === hash)) {
         setSelectedArticleId(hash);
-      } else if (!hash && !initialArticleId) {
+      } else {
         setSelectedArticleId(null);
       }
     };
-    syncFromHash();
     window.addEventListener('hashchange', syncFromHash);
     return () => window.removeEventListener('hashchange', syncFromHash);
-  }, [articles, initialArticleId]);
+  }, [articles]);
 
   useEffect(() => {
     if (initialArticleId && articles.some((a) => a.id === initialArticleId)) {
       setSelectedArticleId(initialArticleId);
+    } else if (!initialArticleId) {
+      setSelectedArticleId(null);
     }
   }, [initialArticleId, articles]);
 

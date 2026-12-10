@@ -45,6 +45,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   useModalA11y(isOpen, onClose, dialogRef, inputRef);
 
+  React.useEffect(() => {
+    if (isOpen) {
+      setQuery('');
+      setSelectedDoor('All');
+      setSelectedIndex(0);
+    }
+  }, [isOpen]);
+
   const allItems: SearchIndexItem[] = useMemo(() => {
     const list: SearchIndexItem[] = [];
 
@@ -168,6 +176,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     onClose();
     onNavigatePath(item.path, item.hash);
   };
+
+  React.useEffect(() => {
+    if (!isOpen || !listRef.current) return;
+    const activeRow = listRef.current.children[selectedIndex] as HTMLElement | undefined;
+    if (activeRow && typeof activeRow.scrollIntoView === 'function') {
+      activeRow.scrollIntoView({ block: 'nearest' });
+    }
+  }, [isOpen, selectedIndex]);
 
   const handleListKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {

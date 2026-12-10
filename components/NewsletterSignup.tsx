@@ -8,7 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db, ensureAuthenticated } from '../src/firebase';
+import { db } from '../src/firebase';
 import { HeadlineText } from './brand/BrandPrimitives';
 
 export interface NewsletterSignupProps {
@@ -128,14 +128,13 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         return;
       }
 
-      // 2. Best-effort Firestore archive
+      // 2. Best-effort Firestore archive matching firestore.rules validation
       try {
-        ensureAuthenticated();
         await addDoc(collection(db, 'newsletter_subscribers'), {
           email: cleanEmail,
-          fullName: fullName.trim(),
-          roleType,
-          topics: selectedTopics,
+          name: fullName.trim().slice(0, 100),
+          role: roleType.slice(0, 60),
+          topics: selectedTopics.slice(0, 10).join(', ').slice(0, 300),
           source: 'College Company Updates',
           status: 'active',
           subscribedAt: new Date().toISOString(),
@@ -205,7 +204,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
               type="button"
               onClick={() => {
                 setIsSuccess(false);
-                setEmail('');
+                setEmail(confirmedEmail);
                 setEmailError(null);
               }}
               className="cc-btn-secondary"

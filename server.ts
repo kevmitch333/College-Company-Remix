@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { getLiveRssFeed, buildSyndicatedRssXml, warmRssCache } from './src/server/rssAggregator.ts';
 import { VALID_SECTOR_IDS } from './src/rssSectors.ts';
+import { RESEARCH_WIRE_ITEMS } from './src/rssData.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -161,7 +162,8 @@ app.post('/api/contact', apiRateLimiter, (req, res) => {
       : typeof body.audience === 'string'
       ? body.audience.trim()
       : 'student';
-  const organization = typeof body.organization === 'string' ? body.organization.trim() : '';
+  const organization = typeof body.organization === 'string' ? body.organization.trim().slice(0, 150) : '';
+  const subject = typeof body.subject === 'string' ? body.subject.trim().slice(0, 200) : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   const honeypot = typeof body.website === 'string' ? body.website.trim() : '';
 
@@ -183,7 +185,15 @@ app.post('/api/contact', apiRateLimiter, (req, res) => {
   }
 
   const referenceId = `CC-${Date.now().toString(36).toUpperCase()}`;
-  console.info('[Contact Inquiry]', { referenceId, name, email, role, organization, receivedAt: new Date().toISOString() });
+  console.info('[Contact Inquiry]', {
+    referenceId,
+    name,
+    email,
+    role,
+    organization,
+    subject,
+    receivedAt: new Date().toISOString()
+  });
 
   return res.json({
     success: true,
@@ -210,6 +220,7 @@ app.post('/api/brand-inquiry', apiRateLimiter, (req, res) => {
       : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
   const campaignGoal = typeof body.campaignGoal === 'string' ? body.campaignGoal.trim() : '';
+  const budgetNote = typeof body.budgetNote === 'string' ? body.budgetNote.trim().slice(0, 300) : '';
 
   const fieldErrors: Record<string, string> = {};
   if (!name || name.length < 2) fieldErrors.name = 'Please enter your name.';
@@ -226,7 +237,14 @@ app.post('/api/brand-inquiry', apiRateLimiter, (req, res) => {
   }
 
   const referenceId = `NBM-${Date.now().toString(36).toUpperCase()}`;
-  console.info('[Brand Placement Inquiry]', { referenceId, name, company, email, receivedAt: new Date().toISOString() });
+  console.info('[Brand Placement Inquiry]', {
+    referenceId,
+    name,
+    company,
+    email,
+    budgetNote,
+    receivedAt: new Date().toISOString()
+  });
 
   return res.json({
     success: true,
@@ -242,6 +260,7 @@ app.post('/api/request-information', apiRateLimiter, (req, res) => {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const organization = typeof body.organization === 'string' ? body.organization.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
+  const roleType = typeof body.roleType === 'string' ? body.roleType.trim().slice(0, 120) : '';
   const notes = typeof body.notes === 'string' ? body.notes.trim() : '';
   const acknowledged = body.acknowledged === true;
 
@@ -260,7 +279,15 @@ app.post('/api/request-information', apiRateLimiter, (req, res) => {
   }
 
   const referenceId = `REQ-${Date.now().toString(36).toUpperCase()}`;
-  console.info('[Request Information]', { referenceId, name, organization, email, notes: notes.slice(0, 120), receivedAt: new Date().toISOString() });
+  console.info('[Request Information]', {
+    referenceId,
+    name,
+    organization,
+    roleType,
+    email,
+    notes: notes.slice(0, 120),
+    receivedAt: new Date().toISOString()
+  });
 
   return res.json({
     success: true,
@@ -274,9 +301,16 @@ app.post('/api/request-information', apiRateLimiter, (req, res) => {
 app.post('/api/newsletter', apiRateLimiter, (req, res) => {
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-  const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
-  const institution = typeof body.institution === 'string' ? body.institution.trim() : '';
-  const topics = Array.isArray(body.topics) ? body.topics.slice(0, 10) : [];
+  const fullName = typeof body.fullName === 'string' ? body.fullName.trim().slice(0, 100) : '';
+  const roleOrInstitution =
+    typeof body.roleType === 'string' && body.roleType.trim()
+      ? body.roleType.trim().slice(0, 120)
+      : typeof body.institution === 'string'
+      ? body.institution.trim().slice(0, 120)
+      : '';
+  const topics = Array.isArray(body.topics)
+    ? body.topics.filter((t): t is string => typeof t === 'string').slice(0, 10)
+    : [];
 
   if (!isValidEmail(email)) {
     return res.status(400).json({
@@ -286,7 +320,14 @@ app.post('/api/newsletter', apiRateLimiter, (req, res) => {
   }
 
   const referenceId = `SUB-${Date.now().toString(36).toUpperCase()}`;
-  console.info('[Newsletter Subscription]', { referenceId, email, fullName, institution, topics, receivedAt: new Date().toISOString() });
+  console.info('[Newsletter Subscription]', {
+    referenceId,
+    email,
+    fullName,
+    role: roleOrInstitution,
+    topics,
+    receivedAt: new Date().toISOString()
+  });
 
   return res.json({
     success: true,
@@ -297,52 +338,29 @@ app.post('/api/newsletter', apiRateLimiter, (req, res) => {
 });
 
 const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY || '';
-const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
+const ai = apiKey
+  ? new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    })
+  : null;
 
-const VERIFIED_WIRE_ITEMS = [
-  {
-    id: 'wire-01-ftc-endorsement-guides',
-    headline: 'FTC Endorsement Guides: Clear Paid-Partnership Disclosures for Student Creators',
-    source: 'FTC Business Guidance',
-    sourceUrl: 'https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking',
-    publishedTime: 'October 2026',
-    category: 'Trust & Compliance',
-    summary:
-      'Federal Trade Commission guidance outlines how students receiving cash, free gear, or travel perks must use plain-language #ad or Paid Partnership disclosures where viewers see and hear them.',
-    fiduciaryImpact:
-      'Built directly into College Creator Academy modules and NIL Compliance Pro checklists so every student learns disclosure rules upfront.',
-    groundingQuery: 'FTC endorsement guides influencers clear and conspicuous disclosure',
-    verifiedPill: 'Public Reference'
-  },
-  {
-    id: 'wire-02-irs-gig-economy-tax-center',
-    headline: 'IRS Gig Economy & Self-Employment Tax Center: Reporting Rules for Creators',
-    source: 'Internal Revenue Service',
-    sourceUrl: 'https://www.irs.gov/businesses/gig-economy-tax-center',
-    publishedTime: 'October 2026',
-    category: 'Trust & Taxes',
-    summary:
-      'IRS guidance confirms independent contractor and creator earnings of $400 or more in net self-employment income generally trigger federal tax filing requirements, including non-cash payments.',
-    fiduciaryImpact:
-      'Forms the factual backbone of NIL Money 101 so students and parents plan for forms season and quarterly estimates.',
-    groundingQuery: 'IRS gig economy self employment tax 400 threshold 1099-NEC',
-    verifiedPill: 'Public Reference'
-  },
-  {
-    id: 'wire-03-beyond-varsity-campus-clubs',
-    headline: 'Open Campus Competition: Designing Leagues Around Clubs & General Students',
-    source: 'College Company Program Brief',
-    sourceUrl: 'https://college.company/compete',
-    publishedTime: 'October 2026',
-    category: 'Compete',
-    summary:
-      'College Esports Expo (CEX), College Drone Racing League (CDRL), College Racing League (CRL), College GTA, and AGONiQ are designed for everyday campus students and clubs rather than varsity-only rosters.',
-    fiduciaryImpact:
-      'Expands access to team building, technical production, and event leadership for the general collegiate population.',
-    groundingQuery: 'collegiate clubs general student body esports drone racing',
-    verifiedPill: 'Program Note'
-  }
-];
+const VERIFIED_WIRE_ITEMS = RESEARCH_WIRE_ITEMS.filter((item) => item.kind === 'wire').map((item) => ({
+  id: item.id,
+  headline: item.title,
+  source: item.sourceName || item.author,
+  sourceUrl: item.sourceUrl || item.link,
+  publishedTime: item.publishedAtFormatted,
+  category: item.category,
+  summary: item.subtitle,
+  fiduciaryImpact: item.keyTakeaways[0] || item.content,
+  groundingQuery: item.title,
+  verifiedPill: item.sourceUrl ? 'Public Reference' : 'Program Note'
+}));
 
 app.post('/api/market-intelligence', apiRateLimiter, async (req, res) => {
   const body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -368,7 +386,7 @@ app.post('/api/market-intelligence', apiRateLimiter, async (req, res) => {
       success: true,
       mode: 'grounded_archive',
       items: filtered,
-      searchQueries: ['FTC endorsement disclosures', 'IRS $400 self-employment rule'],
+      searchQueries: ['FTC endorsement disclosures', 'IRS $400 self-employment rule', '2026 Form 1099-NEC $2,000 threshold'],
       timestamp: new Date().toISOString()
     });
   }
@@ -379,7 +397,7 @@ app.post('/api/market-intelligence', apiRateLimiter, async (req, res) => {
       : `Summarize recent public policy updates regarding FTC endorsement disclosures and IRS self-employment rules for student creators and athletes.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: searchPrompt,
       config: {
         tools: [{ googleSearch: {} }],
@@ -412,7 +430,7 @@ app.post('/api/market-intelligence', apiRateLimiter, async (req, res) => {
       success: true,
       mode: 'grounded_archive',
       items: filtered,
-      searchQueries: ['FTC endorsement disclosures', 'IRS $400 self-employment rule'],
+      searchQueries: ['FTC endorsement disclosures', 'IRS $400 self-employment rule', '2026 Form 1099-NEC $2,000 threshold'],
       timestamp: new Date().toISOString()
     });
   }

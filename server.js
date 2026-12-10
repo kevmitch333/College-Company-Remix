@@ -92,7 +92,7 @@ const isValidEmail = (email) =>
 // Health check endpoint
 app.get('/health', (_req, res) => {
   res.status(200).json({
-    status: 'healthy',
+    status: 'ok',
     timestamp: new Date().toISOString(),
     port: PORT
   });
@@ -104,7 +104,7 @@ app.get(['/rss.xml', '/feed.xml', '/intelligence/rss.xml', '/api/rss'], (_req, r
   const rssPublic = path.resolve(__dirname, 'public', 'rss.xml');
   const filePath = fs.existsSync(rssDist) ? rssDist : rssPublic;
   if (fs.existsSync(filePath)) {
-    res.set('Content-Type', 'application/xml; charset=utf-8');
+    res.set('Content-Type', 'application/rss+xml; charset=utf-8');
     res.set('Cache-Control', 'public, max-age=1800, s-maxage=3600');
     return res.sendFile(filePath);
   }
@@ -122,7 +122,8 @@ app.post('/api/contact', apiRateLimiter, (req, res) => {
       : typeof body.audience === 'string'
       ? body.audience.trim()
       : 'student';
-  const organization = typeof body.organization === 'string' ? body.organization.trim() : '';
+  const organization = typeof body.organization === 'string' ? body.organization.trim().slice(0, 150) : '';
+  const subject = typeof body.subject === 'string' ? body.subject.trim().slice(0, 200) : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   const honeypot = typeof body.website === 'string' ? body.website.trim() : '';
 
@@ -144,7 +145,7 @@ app.post('/api/contact', apiRateLimiter, (req, res) => {
   }
 
   const referenceId = `CC-${Date.now().toString(36).toUpperCase()}`;
-  console.info('[Contact Inquiry]', { referenceId, name, email, role, organization, receivedAt: new Date().toISOString() });
+  console.info('[Contact Inquiry]', { referenceId, name, email, role, organization, subject, receivedAt: new Date().toISOString() });
 
   return res.json({
     success: true,
@@ -172,6 +173,7 @@ app.post('/api/brand-inquiry', apiRateLimiter, (req, res) => {
       : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
   const campaignGoal = typeof body.campaignGoal === 'string' ? body.campaignGoal.trim() : '';
+  const budgetNote = typeof body.budgetNote === 'string' ? body.budgetNote.trim().slice(0, 300) : '';
 
   const fieldErrors = {};
   if (!name || name.length < 2) fieldErrors.name = 'Please enter your name.';
@@ -188,7 +190,7 @@ app.post('/api/brand-inquiry', apiRateLimiter, (req, res) => {
   }
 
   const referenceId = `NBM-${Date.now().toString(36).toUpperCase()}`;
-  console.info('[Brand Placement Inquiry]', { referenceId, name, company, email, receivedAt: new Date().toISOString() });
+  console.info('[Brand Placement Inquiry]', { referenceId, name, company, email, budgetNote, receivedAt: new Date().toISOString() });
 
   return res.json({
     success: true,
@@ -205,6 +207,7 @@ app.post('/api/request-information', apiRateLimiter, (req, res) => {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const organization = typeof body.organization === 'string' ? body.organization.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
+  const roleType = typeof body.roleType === 'string' ? body.roleType.trim().slice(0, 120) : '';
   const notes = typeof body.notes === 'string' ? body.notes.trim() : '';
   const acknowledged = body.acknowledged === true;
 
@@ -223,7 +226,7 @@ app.post('/api/request-information', apiRateLimiter, (req, res) => {
   }
 
   const referenceId = `REQ-${Date.now().toString(36).toUpperCase()}`;
-  console.info('[Request Information]', { referenceId, name, organization, email, receivedAt: new Date().toISOString() });
+  console.info('[Request Information]', { referenceId, name, organization, roleType, email, notes: notes.slice(0, 120), receivedAt: new Date().toISOString() });
 
   return res.json({
     success: true,
@@ -238,9 +241,16 @@ app.post('/api/request-information', apiRateLimiter, (req, res) => {
 app.post('/api/newsletter', apiRateLimiter, (req, res) => {
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-  const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
-  const institution = typeof body.institution === 'string' ? body.institution.trim() : '';
-  const topics = Array.isArray(body.topics) ? body.topics.slice(0, 10) : [];
+  const fullName = typeof body.fullName === 'string' ? body.fullName.trim().slice(0, 100) : '';
+  const roleOrInstitution =
+    typeof body.roleType === 'string' && body.roleType.trim()
+      ? body.roleType.trim().slice(0, 120)
+      : typeof body.institution === 'string'
+      ? body.institution.trim().slice(0, 120)
+      : '';
+  const topics = Array.isArray(body.topics)
+    ? body.topics.filter((t) => typeof t === 'string').slice(0, 10)
+    : [];
 
   if (!isValidEmail(email)) {
     return res.status(400).json({
@@ -250,7 +260,7 @@ app.post('/api/newsletter', apiRateLimiter, (req, res) => {
   }
 
   const referenceId = `SUB-${Date.now().toString(36).toUpperCase()}`;
-  console.info('[Newsletter Subscription]', { referenceId, email, fullName, institution, topics, receivedAt: new Date().toISOString() });
+  console.info('[Newsletter Subscription]', { referenceId, email, fullName, role: roleOrInstitution, topics, receivedAt: new Date().toISOString() });
 
   return res.json({
     success: true,
@@ -261,9 +271,46 @@ app.post('/api/newsletter', apiRateLimiter, (req, res) => {
 });
 
 const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY || '';
-const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
+const ai = apiKey
+  ? new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    })
+  : null;
 
 const VERIFIED_WIRE_ITEMS = [
+  {
+    id: 'wire-05-irs-2026-1099-nec-threshold',
+    headline: '2026 Federal Form 1099-NEC Threshold Moves to $2,000 — Self-Employment Filing Stays at $400',
+    source: 'IRS Gig Economy Tax Center',
+    sourceUrl: 'https://www.irs.gov/businesses/gig-economy-tax-center',
+    publishedTime: 'December 2026',
+    category: 'Trust & Taxes',
+    summary:
+      'Important update for student creators and athletes preparing for the 2027 tax filing season: fewer 1099-NEC forms will arrive automatically, while taxability stays unchanged.',
+    fiduciaryImpact:
+      'For payments made in calendar year 2026, payers generally issue Form 1099-NEC starting at $2,000 rather than $600.',
+    groundingQuery: 'IRS Form 1099-NEC $2000 threshold 2026 self employment tax $400',
+    verifiedPill: 'Public Reference'
+  },
+  {
+    id: 'wire-04-nil-go-college-sports-commission',
+    headline: 'NIL Go & College Sports Commission: $600 Third-Party Deal Disclosure Overview',
+    source: 'College Sports Commission',
+    sourceUrl: 'https://www.collegesportscommission.org/',
+    publishedTime: 'December 2026',
+    category: 'Trust & Compliance',
+    summary:
+      'Post-House v. NCAA clearinghouse rules require D-I student-athletes to disclose qualifying third-party deals of $600 or more for valid business purpose review.',
+    fiduciaryImpact:
+      'NCAA Division I student-athletes must report third-party NIL deals valued at $600 or more in aggregate through NIL Go.',
+    groundingQuery: 'College Sports Commission NIL Go 600 disclosure House v NCAA',
+    verifiedPill: 'Public Reference'
+  },
   {
     id: 'wire-01-ftc-endorsement-guides',
     headline: 'FTC Endorsement Guides: Clear Paid-Partnership Disclosures for Student Creators',
@@ -272,37 +319,37 @@ const VERIFIED_WIRE_ITEMS = [
     publishedTime: 'October 2026',
     category: 'Trust & Compliance',
     summary:
-      'Federal Trade Commission guidance outlines how students receiving cash, free gear, or travel perks must use plain-language #ad or Paid Partnership disclosures where viewers see and hear them.',
+      'A reminder on visible #ad labeling, video overlays, and material-connection transparency when students receive cash or free gear.',
     fiduciaryImpact:
-      'Built directly into College Creator Academy modules and NIL Compliance Pro checklists so every student learns disclosure rules upfront.',
+      'Free products, discounts, or event access trigger a material connection that requires clear disclosure.',
     groundingQuery: 'FTC endorsement guides influencers clear and conspicuous disclosure',
     verifiedPill: 'Public Reference'
   },
   {
     id: 'wire-02-irs-gig-economy-tax-center',
     headline: 'IRS Gig Economy & Self-Employment Tax Center: Reporting Rules for Creators',
-    source: 'Internal Revenue Service',
+    source: 'IRS Gig Economy Tax Center',
     sourceUrl: 'https://www.irs.gov/businesses/gig-economy-tax-center',
     publishedTime: 'October 2026',
     category: 'Trust & Taxes',
     summary:
-      'IRS guidance confirms independent contractor and creator earnings of $400 or more in net self-employment income generally trigger federal tax filing requirements, including non-cash payments.',
+      'Key federal tax filing rules for independent contractor income, Form 1099-NEC, and keeping receipts for student earners.',
     fiduciaryImpact:
-      'Forms the factual backbone of NIL Money 101 so students and parents plan for forms season and quarterly estimates.',
+      'Self-employment tax filing begins at $400 in net earnings, independent of whether a Form 1099 was issued.',
     groundingQuery: 'IRS gig economy self employment tax 400 threshold 1099-NEC',
     verifiedPill: 'Public Reference'
   },
   {
     id: 'wire-03-beyond-varsity-campus-clubs',
     headline: 'Open Campus Competition: Designing Leagues Around Clubs & General Students',
-    source: 'College Company Program Brief',
-    sourceUrl: 'https://college.company/compete',
+    source: 'College Company Editorial',
+    sourceUrl: 'https://college.company/intelligence/market-wire#wire-03-beyond-varsity-campus-clubs',
     publishedTime: 'October 2026',
     category: 'Compete',
     summary:
-      'College Esports Expo (CEX), College Drone Racing League (CDRL), College Racing League (CRL), College GTA, and AGONiQ are designed for everyday campus students and clubs rather than varsity-only rosters.',
+      'How CEX, CDRL, and CRL prioritize broad student access over varsity-only rosters.',
     fiduciaryImpact:
-      'Expands access to team building, technical production, and event leadership for the general collegiate population.',
+      'Campus gaming, drone, and sim-racing clubs welcome students across engineering, media, and business majors.',
     groundingQuery: 'collegiate clubs general student body esports drone racing',
     verifiedPill: 'Program Note'
   }
@@ -332,7 +379,7 @@ app.post('/api/market-intelligence', apiRateLimiter, async (req, res) => {
       success: true,
       mode: 'grounded_archive',
       items: filtered,
-      searchQueries: ['FTC endorsement disclosures', 'IRS $400 self-employment rule', 'College creator education'],
+      searchQueries: ['FTC endorsement disclosures', 'IRS $400 self-employment rule', '2026 Form 1099-NEC $2,000 threshold'],
       timestamp: new Date().toISOString()
     });
   }
@@ -343,7 +390,7 @@ app.post('/api/market-intelligence', apiRateLimiter, async (req, res) => {
       : `Summarize recent public policy updates regarding FTC endorsement disclosures and IRS self-employment rules for student creators and athletes.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: searchPrompt,
       config: {
         tools: [{ googleSearch: {} }],
@@ -376,7 +423,7 @@ app.post('/api/market-intelligence', apiRateLimiter, async (req, res) => {
       success: true,
       mode: 'grounded_archive',
       items: filtered,
-      searchQueries: ['FTC endorsement disclosures', 'IRS $400 self-employment rule'],
+      searchQueries: ['FTC endorsement disclosures', 'IRS $400 self-employment rule', '2026 Form 1099-NEC $2,000 threshold'],
       timestamp: new Date().toISOString()
     });
   }
@@ -395,9 +442,9 @@ app.post('/api/market-intelligence', apiRateLimiter, async (req, res) => {
 <meta name="robots" content="noindex" />
 <title>Page not found | College Company</title>
 </head>
-<body style="font-family: system-ui, sans-serif; background:#090A0C; color:#F5F5F3; margin:0; padding:48px 16px; text-align:center;">
-<h1 style="font-size:28px; font-weight:600;">Page not found</h1>
-<p><a href="/" style="color:#C89B3C;">Return to College Company</a></p>
+<body style="font-family: Inter, system-ui, sans-serif; background:#090A0C; color:#F3EFE6; margin:0; padding:48px 16px; text-align:center;">
+<h1 style="font-size:28px; font-weight:800;">Page not found<span style="color:#FF5A2C;">.</span></h1>
+<p><a href="/" style="color:#FF5A2C; font-weight:600;">Return to College Company</a></p>
 </body>
 </html>`;
 

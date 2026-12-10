@@ -169,12 +169,16 @@ export const ContactPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
     e.preventDefault();
     setErrorMsg(null);
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setErrorMsg('Please fill out your name, email address, and message.');
+    if (name.trim().length < 2 || !email.trim()) {
+      setErrorMsg('Please fill out your full name, email address, and message.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setErrorMsg('Please provide a valid email address (for example, name@school.edu).');
+      return;
+    }
+    if (message.trim().length < 10) {
+      setErrorMsg('Please include a short message (at least 10 characters).');
       return;
     }
 

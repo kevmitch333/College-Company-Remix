@@ -62,7 +62,11 @@ function formatSyncTime(iso: string | null): string {
   });
 }
 
-export const MarketIntelligenceFeed: React.FC = () => {
+export interface MarketIntelligenceFeedProps {
+  initialWireId?: string;
+}
+
+export const MarketIntelligenceFeed: React.FC<MarketIntelligenceFeedProps> = ({ initialWireId }) => {
   const canonicalWireItems: ResearchDispatchItem[] = useMemo(
     () => RESEARCH_WIRE_ITEMS.filter((item) => item.kind === 'wire'),
     []
@@ -81,7 +85,7 @@ export const MarketIntelligenceFeed: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showSources, setShowSources] = useState(false);
-  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [highlightedId, setHighlightedId] = useState<string | null>(initialWireId || null);
   const [isRssModalOpen, setIsRssModalOpen] = useState(false);
 
   const loadLiveFeeds = useCallback(async (forceRefresh = false, signal?: AbortSignal) => {
@@ -145,18 +149,26 @@ export const MarketIntelligenceFeed: React.FC = () => {
   }, [selectedSector, searchQuery]);
 
   useEffect(() => {
-    const syncHash = () => {
-      const hash = window.location.hash.replace(/^#/, '');
-      if (hash && canonicalWireItems.some((item) => item.id === hash)) {
-        setHighlightedId(hash);
-        const el = document.getElementById(hash);
+    const highlightTarget = (candidate: string) => {
+      if (candidate && canonicalWireItems.some((item) => item.id === candidate)) {
+        setHighlightedId(candidate);
+        const el = document.getElementById(candidate);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     };
-    syncHash();
+
+    const targetFromPropOrHash = initialWireId || (typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '');
+    if (targetFromPropOrHash) {
+      highlightTarget(targetFromPropOrHash);
+    }
+
+    const syncHash = () => {
+      const hash = window.location.hash.replace(/^#/, '');
+      highlightTarget(hash);
+    };
     window.addEventListener('hashchange', syncHash);
     return () => window.removeEventListener('hashchange', syncHash);
-  }, [canonicalWireItems]);
+  }, [canonicalWireItems, initialWireId]);
 
   const filteredLiveItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();

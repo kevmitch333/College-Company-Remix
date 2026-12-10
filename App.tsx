@@ -295,6 +295,7 @@ export const App: React.FC = () => {
       case 'door':
         return (
           <DoorLandingPage
+            key={activeRoute.door || 'learn'}
             door={activeRoute.door || 'learn'}
             onNavigate={navigateToPath}
           />
@@ -303,7 +304,7 @@ export const App: React.FC = () => {
       case 'program': {
         const program = findProgramByPath(activeRoute.path);
         if (!program) return <ConsumerPublicView onNavigate={navigateToPath} />;
-        return <ProgramPage program={program} onNavigate={navigateToPath} />;
+        return <ProgramPage key={program.id} program={program} onNavigate={navigateToPath} />;
       }
 
       case 'institutions':
@@ -413,10 +414,13 @@ export const App: React.FC = () => {
                 {subTab === 'editorial' && (
                   <BlogEditorialSection
                     initialArticleId={currentHash || undefined}
+                    onSelectArticleId={(id) => setCurrentHash(id || '')}
                     onNavigate={navigateToPath}
                   />
                 )}
-                {subTab === 'market_wire' && <MarketIntelligenceFeed />}
+                {subTab === 'market_wire' && (
+                  <MarketIntelligenceFeed initialWireId={currentHash || undefined} />
+                )}
                 {subTab === 'newsletter' && (
                   <div className="max-w-3xl">
                     <NewsletterSignup variant="card" headingLevel="h2" />

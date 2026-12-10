@@ -44,12 +44,16 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
     e.preventDefault();
     setBrandError(null);
 
-    if (!brandName.trim() || !contactName.trim() || !contactEmail.trim() || !campaignGoal.trim()) {
+    if (brandName.trim().length < 2 || contactName.trim().length < 2 || !contactEmail.trim()) {
       setBrandError('Please complete your brand name, contact name, email address, and campaign summary.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim())) {
       setBrandError('Please enter a valid work email address (for example, name@company.com).');
+      return;
+    }
+    if (campaignGoal.trim().length < 10) {
+      setBrandError('Please describe your campaign goals and timing (at least 10 characters).');
       return;
     }
 
@@ -143,10 +147,12 @@ export const ProgramPage: React.FC<ProgramPageProps> = ({ program, onNavigate })
               </div>
 
               <h1
-                className={`display-h1 break-words ${
-                  program.name.split(/\s+/).some((word) => word.length >= 14)
-                    ? '!text-[clamp(24px,3.3vw,52px)] !leading-[1.04]'
-                    : '!text-[clamp(34px,4.4vw,68px)]'
+                className={`display-h1 [overflow-wrap:anywhere] ${
+                  program.name.split(/\s+/).some((word) => word.length >= 18)
+                    ? '!text-[clamp(21px,2.7vw,44px)] !leading-[1.06]'
+                    : program.name.split(/\s+/).some((word) => word.length >= 14)
+                      ? '!text-[clamp(24px,3.2vw,52px)] !leading-[1.04]'
+                      : '!text-[clamp(34px,4.4vw,68px)]'
                 }`}
               >
                 <HeadlineText text={program.name} />
